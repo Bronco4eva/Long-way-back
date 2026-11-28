@@ -50,7 +50,7 @@ p{margin:0}
 .glimtap{display:flex!important;flex-direction:column;align-items:center;gap:.3rem;width:100%;padding:1rem 0!important;text-align:center!important;color:var(--ember)!important;font:500 1rem var(--body)!important}
 .climb{display:flex;align-items:center;gap:14px;margin:.4rem 0 .6rem}.climb .big{font-size:3rem;line-height:1}.climb p{margin:.2rem 0 0}
 .fire .shade{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.8125rem;color:var(--muted);text-align:center}.fire .shade .face{filter:brightness(0) opacity(.55)}
-.newsrow{display:flex;gap:10px;align-items:center}.looks.six{grid-template-columns:repeat(7,1fr);gap:4px}
+.newsrow{display:flex;gap:10px;align-items:center}.looks.six{grid-template-columns:repeat(6,1fr);gap:4px}
 .tabs button{border:0;border-radius:0;border-top:3px solid transparent;min-height:58px;padding:.3rem .05rem;font:400 1.4rem var(--display);color:var(--muted);margin-top:-2px}
 .tabs button[aria-current="true"]{color:var(--ember);border-top-color:var(--ember)}
 .col{display:flex;flex-direction:column;gap:1.1rem}
@@ -624,7 +624,12 @@ const LOOKS = [
   {k:'d', pic:'hero-d', pron:'he',  build:'slight', alt:'A lean older man with a grey beard'},
   {k:'e', pic:'hero-e', pron:'she', build:'big',    alt:'A heavyset woman with a straight black bob'},
   {k:'f', pic:'hero-f', pron:'he',  build:'mid',    alt:'A young man with dark curly hair and a moustache'},
-  {k:'g', pic:'hero-g', pron:'they', build:'mid',   alt:'A figure in shadow with no face to see'}
+  {k:'h', pic:'hero-h', pron:'he',  build:'big',    alt:'A big man with a shaved head and a short grey beard'},
+  {k:'i', pic:'hero-i', pron:'he',  build:'slight', alt:'A slim young man with messy black hair and glasses'},
+  {k:'j', pic:'hero-j', pron:'she', build:'mid',    alt:'An older woman with silver hair in a long braid'},
+  {k:'k', pic:'hero-k', pron:'she', build:'mid',    alt:'A young woman with long dark hair in a ponytail'},
+  {k:'l', pic:'hero-l', pron:'he',  build:'big',    alt:'A broad man with thick black hair and a full black beard'},
+  {k:'g', pic:'hero-g', pron:'they', build:'mid',   alt:'A hooded figure with only shadow where the face should be'}
 ];
 const look = () => LOOKS.find(l => l.k === S.look) || LOOKS[0];
 const PRON = {he:['he', 'him', 'his', 'man'], she:['she', 'her', 'her', 'woman'], they:['they', 'them', 'their', 'person']};
