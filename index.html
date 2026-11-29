@@ -50,7 +50,7 @@ p{margin:0}
 .glimtap{display:flex!important;flex-direction:column;align-items:center;gap:.3rem;width:100%;padding:1rem 0!important;text-align:center!important;color:var(--ember)!important;font:500 1rem var(--body)!important}
 .climb{display:flex;align-items:center;gap:14px;margin:.4rem 0 .6rem}.climb .big{font-size:3rem;line-height:1}.climb p{margin:.2rem 0 0}
 .fire .shade{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.8125rem;color:var(--muted);text-align:center}.fire .shade .face{filter:brightness(0) opacity(.55)}
-.newsrow{display:flex;gap:10px;align-items:center}.looks.six{grid-template-columns:repeat(6,1fr);gap:4px}
+.newsrow{display:flex;gap:10px;align-items:center}.looks.two{grid-template-columns:repeat(2,1fr);gap:12px}.looks.six{grid-template-columns:repeat(6,1fr);gap:4px}
 .tabs button{border:0;border-radius:0;border-top:3px solid transparent;min-height:58px;padding:.3rem .05rem;font:400 1.4rem var(--display);color:var(--muted);margin-top:-2px}
 .tabs button[aria-current="true"]{color:var(--ember);border-top-color:var(--ember)}
 .col{display:flex;flex-direction:column;gap:1.1rem}
@@ -632,6 +632,8 @@ const LOOKS = [
   {k:'g', pic:'hero-g', pron:'they', build:'mid',   alt:'A hooded figure with only shadow where the face should be'},
   {k:'m', pic:'hero-m', pron:'she', build:'slight', alt:'A hooded woman with only shadow where the face should be'}
 ];
+// New players choose between the two faceless figures. The painted faces stay for saves that already use one.
+const PICKS = () => LOOKS.filter(l => l.k === 'g' || l.k === 'm' || l.k === S.look);
 const look = () => LOOKS.find(l => l.k === S.look) || LOOKS[0];
 const PRON = {he:['he', 'him', 'his', 'man'], she:['she', 'her', 'her', 'woman'], they:['they', 'them', 'their', 'person']};
 const pron = () => PRON[S.pron] || PRON[look().pron];
@@ -1969,8 +1971,8 @@ function renderStart(el){
   if (step === 0) h = scene('couch', 'Before', 'You, on the couch, as the living room dissolves into a cold hillside with a ruined arch on the far ridge',
     '<p>You are on the couch with a bag of chips on your chest and the remote in your hand, half watching something. You have not stood up in hours.</p><p>The room tilts.</p>') + next('Next');
   else if (step === 1) h = scene('intro-fall', 'Somewhere else', 'You, falling out of thin air above an old stone road, where two men in grey are tying up a woman and holding a boy by the collar',
-    '<p>When it stops you are ten feet above an old stone road at dusk, and falling. Your phone lights up in your pocket. No signal.</p><p>Below you, two men in grey with notched sticks on their belts have caught a woman and a boy. One is knotting a rope round her wrists. The other carries a wicker cage full of small lights, crowded together like sparks in a jar. Only the boy is looking up.</p><p>The phone turns over in the air beside you, lock screen up. For a moment the only thing you can see clearly is your own face on it.</p>')
-    + `<div class="panel"><p class="eyebrow">Your lock screen</p><p class="small" style="margin:.3rem 0 .6rem">Which of these is you?</p><div class="looks">${LOOKS.map(l => `<button class="bare${S.look === l.k ? ' on' : ''}" data-look="${l.k}" aria-pressed="${S.look === l.k}" aria-label="${l.alt}">${pic(l.pic, 'face', '')}</button>`).join('')}</div></div>`
+    '<p>When it stops you are ten feet above an old stone road at dusk, and falling. Your phone lights up in your pocket. No signal.</p><p>Below you, two men in grey with notched sticks on their belts have caught a woman and a boy. One is knotting a rope round her wrists. The other carries a wicker cage full of small lights, crowded together like sparks in a jar. Only the boy is looking up.</p><p>The phone turns over in the air beside you, lock screen up. The photo on it is you with your hood up, and the light is so bad there is no face in it at all.</p>')
+    + `<div class="panel"><p class="eyebrow">Your lock screen</p><p class="small" style="margin:.3rem 0 .6rem">Which one is you?</p><div class="looks two">${PICKS().map(l => `<button class="bare${S.look === l.k ? ' on' : ''}" data-look="${l.k}" aria-pressed="${S.look === l.k}" aria-label="${l.alt}">${pic(l.pic, 'face', '')}</button>`).join('')}</div></div>`
     + next(S.look ? 'That is me' : 'Pick the one that is you', !S.look);
   else if (step === 2) h = scene('intro-landing', 'The landing', 'You, landed flat on one of the men in a cloud of dust and chips, while the woman knocks the other one down with her spear',
     '<p>You land on the one with the rope. It is the most useful thing you have done all year, and you did it by accident. The cage goes over with him and splits. The lights pour out and scatter into the trees. One does not. It hangs in front of your face, the size of a thumbnail.</p>'
@@ -2560,7 +2562,7 @@ function renderCamp(){
   { const ks = Object.keys(PEOPLE).filter(met); if ($('ideaWho').options.length !== ks.length) $('ideaWho').innerHTML = ks.map(k => `<option value="${k}">${PEOPLE[k].name}</option>`).join(''); }
   if (document.activeElement !== $('nameSet')) $('nameSet').value = S.name || '';
   $('pronSel').value = S.pron || look().pron;
-  $('lookSet').innerHTML = LOOKS.map(l => `<button class="bare${look().k === l.k ? ' on' : ''}" data-look="${l.k}" aria-pressed="${look().k === l.k}" aria-label="${l.alt}">${pic(l.pic, 'face', '')}</button>`).join('');
+  $('lookSet').innerHTML = PICKS().map(l => `<button class="bare${look().k === l.k ? ' on' : ''}" data-look="${l.k}" aria-pressed="${look().k === l.k}" aria-label="${l.alt}">${pic(l.pic, 'face', '')}</button>`).join('');
   $('lookSet').querySelectorAll('button').forEach(b => b.onclick = () => { S.look = b.dataset.look; save(); renderCamp(); });
   $('aiStatus').textContent = sampleFn ? 'The villagers speak through your Claude app. This uses your own Claude usage, and Claude asks your permission the first time.' : apiKey ? 'The villagers speak through your API key. Tap Talk on anyone to speak with them.' : relayOn ? 'The villagers can talk back. Tap anyone at the fire on the Camp screen to talk to them. There is a daily limit on how much they will say.' + (relayUse ? ' Today you have had ' + relayUse.today.talk + ' of ' + relayUse.limit.talk + ' replies and ' + relayUse.today.story + ' of ' + relayUse.limit.story + ' story moments.' : '') : 'The villagers keep to their written lines. Add a Claude API key to let them talk back and to pitch them ideas from your world.';
   $('keyBox').hidden = !!sampleFn || (relayOn && !apiKey);   // with the shared voice on, only someone who already saved a key sees the key box
