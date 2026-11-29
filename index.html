@@ -84,8 +84,8 @@ button.bare{border:0;border-radius:0;padding:0;min-height:0;text-align:left;back
 .vmap{position:relative;display:block}
 .vmap svg{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);overflow:visible}
 .spot{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
-.spot > *{fill:#fff;fill-opacity:0;stroke:#fff;stroke-opacity:0;stroke-width:2.5;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:all}
-.spot:focus-visible > *{stroke-opacity:.9}
+.spot > *{fill:#fff;fill-opacity:0;stroke:none;pointer-events:all}
+.spot:focus,.spot:focus-visible,.vmap svg:focus{outline:none}
 .key{display:flex;flex-wrap:wrap;gap:.3rem .9rem;margin:.5rem 0 0;font-size:.8125rem;color:var(--muted)} .key i{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:.45rem}
 .scene.zoom{background-repeat:no-repeat;background-size:230%}
 .face{width:72px;height:72px;flex:none;border:2px solid var(--line);border-radius:4px;object-fit:cover;background:var(--raised)}
