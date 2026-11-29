@@ -267,7 +267,7 @@ img.scene,.scene.zoom,.sheet .people .face,.hero img{cursor:zoom-in}
 
   <!-- CAMP: the village is the home screen -->
   <div class="screen" data-tab="camp" hidden>
-    <div class="vwrap"><div class="vscroll" id="vscroll"><span class="vmap" id="campPic"><img class="scene" src="art/village-1.jpg" alt="Hollow Ash at dusk: a run-down longhouse, a fire with three figures, a ruined arch and an old mine in the hills" onerror="this.hidden=true"></span></div><button class="zbtn" id="campZoom" aria-label="Look closer at the camp"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 2h4v1h2v2h1v4h-1v1h1v1h1v1h1v1h1v1h-2v-1h-1v-1h-1v-1h-1v-1H9v1H5v-1H3V9H2V5h1V3h2zM5 4v1H4v4h1v1h4V9h1V5H9V4z"/></svg></button></div>
+    <div class="vwrap"><div class="vscroll" id="vscroll"><span class="vmap" id="campPic"><img class="scene" src="art/village-1.jpg" alt="Hollow Ash at dusk: a run-down longhouse, a fire with three figures, a ruined arch and a fallen stone head in the hills" onerror="this.hidden=true"></span></div><button class="zbtn" id="campZoom" aria-label="Look closer at the camp"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 2h4v1h2v2h1v4h-1v1h1v1h1v1h1v1h1v1h-2v-1h-1v-1h-1v-1h-1v-1H9v1H5v-1H3V9H2V5h1V3h2zM5 4v1H4v4h1v1h4V9h1V5H9V4z"/></svg></button></div>
     <div class="gut col">
       <div class="camphead"><p class="say" id="campLine"></p></div>
       <div id="fireBox"></div>
@@ -532,9 +532,9 @@ const SHAPES = {
   mound:  [[1, 12, '256 252 70 37']],
   stream: [[1, 12, '546 458 58 25'], [7, 12, '622,412 716,362 764,410 758,452 700,478 628,446'], [9, 12, '243,356 290,330 357,370 352,410 310,430 248,396']],
   fields: [[1, 5, '190 470 125 46'], [6, 12, '98,480 222,424 392,492 390,524 282,576 240,576'], [8, 12, '0,303 182,314 197,340 150,360 0,352'], [8, 12, '0,403 150,398 187,425 100,472 0,472'],
-           [8, 12, '162 192 64 31'], [8, 12, '268 168 54 25'], [8, 12, '498,142 540,113 662,124 657,166 600,180 503,161']],
+           [8, 12, '163 201 70 31'], [8, 12, '430 168 56 29'], [8, 12, '498,142 540,113 662,124 657,166 600,180 503,161']],
   ruins:  [[1, 8, '676,290 750,276 758,240 832,250 836,298 890,293 948,326 950,372 900,422 850,422 760,388 700,386'], [9, 12, '688,282 755,276 757,238 834,248 838,300 948,326 952,372 870,424 790,396 720,332 690,302'], [11, 12, '880,148 934,148 934,224 880,224']],
-  mine:   [[1, 12, '305 118 44 31']]
+  mine:   [[1, 12, '85,150 90,110 110,80 150,50 200,30 250,26 300,38 330,55 372,88 400,125 418,150 370,168 290,186 200,183 120,170']]
 };
 const SPOTS = [
   {k:'house',  name:'The longhouse', at:[41, 42], d:'The one roof in Hollow Ash.'},
@@ -543,7 +543,7 @@ const SPOTS = [
   {k:'stream', name:'The stream',    at:[54, 81], d:'Cold, fast, full of fish.'},
   {k:'fields', name:'The west fields', at:[13, 70], d:'Good ground with nothing on it.'},
   {k:'ruins',  name:'The ruins',     at:[77, 48], d:'Whoever was here first built it.'},
-  {k:'mine',   name:'The old mine',  at:[30, 19], d:'Nobody will go in.'}
+  {k:'mine',   name:'The old mine',  at:[25, 19], d:'Nobody will go in.'}
 ];
 // The inside of the longhouse. Mended in this order, roof first; each one has a villager who suffers until it is done.
 const REPAIRS = [
@@ -835,6 +835,10 @@ function doBuild(b){
   newDay(); render();
 }
 const villagePic = cls => pic('village-' + villageStage(), cls, 'Hollow Ash at dusk: ' + STAGE_ALT[villageStage()]);
+// The camp picture, moving: a short silent loop over the still. The still is its poster, so it shows at once and stays if the phone will not play the loop.
+const campLoop = () => { const n = villageStage();
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return villagePic('scene');
+  return `<video class="scene" autoplay loop muted playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="art/village-${n}.jpg" src="art/village-${n}.mp4" aria-label="Hollow Ash at dusk: ${STAGE_ALT[n]}"></video>`; };
 const carryName = () => gear() === 20 ? "Oona's woven pack" : gear() === 10 ? "Oona's sling" : 'Your two hands';
 const sleep = () => S.trust.maren >= 6 && S.built.ring ? 'Your own bunk in the lean-to' : REPAIRS.every(r => S.fixed[r.k]) ? 'Inside the longhouse, on a bench you built' : S.trust.maren >= 3 ? 'The longhouse floor on cold nights' : S.built.ring ? 'Outside, close to the fire ring' : 'Outside, by the fire';
 const rations = () => S.hungry ? 'Thin for everyone. The stores ran dry.' : standing() >= 5 ? 'A full share' : 'Half a share, eaten last';
@@ -2666,7 +2670,7 @@ function renderCamp(){
     } else {
       const z = 2.3, at = a => Math.max(0, Math.min(100, (a * z - 50) / (z - 1))).toFixed(1), open = spotJobs(sp.k).filter(b => !S.built[b.k]).length;
       h += `<div class="scene zoom" role="img" aria-label="${sp.name}, up close" style="background-image:url(art/village-${stage}.jpg);background-position:${at(sp.at[0])}% ${at(sp.at[1])}%"></div>
-      <p class="small">${sp.d}${sp.k === 'mine' ? (stage >= 12 ? ' Someone has hung a lantern at the mouth of it.' : '') : ''}</p>${jobs ? `<ul class="mends">${jobs}</ul>` : ''}`;
+      <p class="small">${sp.d}</p>${jobs ? `<ul class="mends">${jobs}</ul>` : ''}`;
     }
     box.innerHTML = h;
     box.querySelectorAll('button[data-b]').forEach(btn => btn.onclick = () => doBuild(BUILDS.find(x => x.k === btn.dataset.b)));
@@ -2680,11 +2684,13 @@ function renderCamp(){
     const c = $('campPic'), key = stage + openSpot + tapN;
     if (c && c.dataset.st !== key){ c.dataset.st = key;
       const word = {go:'you can fix something here now', bad:'something is wrong here', ok:'all is well', odd:'nobody goes in'};
-      c.innerHTML = villagePic('scene') + '<svg viewBox="0 0 1024 576" preserveAspectRatio="none">' + SPOTS.filter(s => s.k !== 'house').concat(SPOTS[0]).map(s => { const st = spotState(s.k);
+      const oldV = c.querySelector('video');
+      c.innerHTML = campLoop() + '<svg viewBox="0 0 1024 576" preserveAspectRatio="none">' + SPOTS.filter(s => s.k !== 'house').concat(SPOTS[0]).map(s => { const st = spotState(s.k);
         return `<g class="spot" data-spot="${s.k}" tabindex="0" role="button" aria-pressed="${s.k === openSpot}" aria-label="${s.name}: ${word[st]}">` + SHAPES[s.k].filter(a => stage >= a[0] && stage <= a[1]).map(a => { const n = a[2].split(' ');
           return a[2].includes(',') ? `<polygon points="${a[2]}"/>` : `<ellipse cx="${n[0]}" cy="${n[1]}" rx="${n[2]}" ry="${n[3]}"/>`; }).join('') + '</g>'; }).join('') + '</svg>';
       c.querySelectorAll('.spot').forEach(g => { const go = () => zoomToSpot(g.dataset.spot);
         g.onclick = go; g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } }; });
+      { let v = c.querySelector('video'); if (v && oldV && oldV.getAttribute('src') === v.getAttribute('src')){ v.replaceWith(oldV); v = oldV; } if (v){ v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); } }
     } }
   { const lv = level(), x = xp(), lo = lvlAt(lv), hi = lvlAt(lv + 1), pts = points();
     const slotBtn = g => { const ms = g.g ? MODS.filter(q => q.on === g.g) : [], dead = g.g && out(g.g);
