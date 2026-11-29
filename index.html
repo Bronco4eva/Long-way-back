@@ -90,10 +90,7 @@ button.bare{border:0;border-radius:0;padding:0;min-height:0;text-align:left;back
 .vmap svg{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);overflow:visible}
 .spot{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
 .spot > *{fill:#fff;fill-opacity:0;stroke:#fff;stroke-opacity:0;stroke-width:2.5;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:all}
-.spot.tapped > *{animation:spotflash .7s ease-out 1}
 .spot:focus-visible > *{stroke-opacity:.9}
-@keyframes spotflash{0%{fill-opacity:.3;stroke-opacity:.9}100%{fill-opacity:0;stroke-opacity:0}}
-@media (prefers-reduced-motion:reduce){.spot.tapped > *{animation:none}}
 .key{display:flex;flex-wrap:wrap;gap:.3rem .9rem;margin:.5rem 0 0;font-size:.8125rem;color:var(--muted)} .key i{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:.45rem}
 .scene.zoom{background-repeat:no-repeat;background-size:230%}
 .face{width:72px;height:72px;flex:none;border:2px solid var(--line);border-radius:4px;object-fit:cover;background:var(--raised)}
@@ -206,6 +203,59 @@ a{color:var(--water)}
 html,body{touch-action:pan-y;overscroll-behavior-x:none;overflow-x:hidden}
 .maprow{display:flex;align-items:center;gap:10px;margin:.4rem 0}.maprow p{margin:0}.mapicon{flex:none;width:44px;height:44px;min-height:0;padding:0;display:grid;place-items:center;background:var(--raised);border:2px solid var(--line);border-radius:4px}.mapicon svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}.mapicon[aria-pressed=true]{border-color:var(--ember)}.mapicon[aria-pressed=true] svg{stroke:var(--ember)}
 #world{height:260px}
+/* Less text, more charts: rings, hour bars, gauges */
+.camphead .say{font-size:1.0625rem}
+.firebox{display:flex;gap:.7rem;align-items:center;background:var(--surface);border:2px solid var(--line);padding:.6rem .75rem}
+.firebox svg{flex:none;width:34px;height:34px}.firebox>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:.3rem}
+.firebox b{font:400 1.375rem/1 var(--display)}.firebox b small{font:500 .75rem var(--body);color:var(--muted);margin-left:.4rem}
+.seg{display:flex;gap:3px}.seg i{flex:1;height:10px;background:var(--raised);border:1px solid var(--line)}.seg i.on{background:var(--c,var(--ember));border-color:var(--c,var(--ember))}
+.firebox.low{border-color:var(--ember)}.firebox.out b{color:var(--ember)}
+.unlit{display:flex;gap:3px;align-items:center;font-size:.75rem;color:var(--muted)}.unlit i{width:10px;height:10px;border:1px solid var(--muted);transform:rotate(45deg);margin:0 3px}.unlit i.on{background:var(--warn);border-color:var(--warn)}
+.fire .tr{display:flex;gap:1px;width:100%;margin-top:1px}.fire .tr u{flex:1;height:4px;background:var(--line)}.fire .tr u.on{background:var(--moss)}
+.gauges{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem;align-items:end}
+.gauges>div{display:flex;flex-direction:column;align-items:center;gap:3px}
+.gauges .col{display:flex;flex-direction:column-reverse;gap:2px;width:100%;max-width:34px;height:74px;padding:2px;border:2px solid var(--line);background:var(--surface)}
+.gauges .col i{flex:0 0 calc((100% - 22px)/12);background:var(--c)}
+.gauges .low .col{border-color:var(--ember)}
+.gauges b{font:400 1.375rem/1 var(--display);font-variant-numeric:tabular-nums}.gauges .low b{color:var(--ember)}
+.gauges small{font:500 .6875rem var(--body);color:var(--muted);white-space:nowrap}
+.gauges em{font:400 .6875rem var(--body);font-style:normal;color:var(--muted);min-height:1em}.gauges .low em{color:var(--ember)}
+.chipsrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:.4rem}.chipsrow button{min-height:44px;padding:.3rem .8rem;border:2px solid var(--line);border-left:4px solid var(--warn);background:var(--surface);font:400 1.25rem var(--display)}
+.rings{display:flex;gap:1rem;align-items:center}
+.ringpic{position:relative;flex:none;width:150px;height:150px}.ringpic svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringpic circle{fill:none;stroke-width:11}.ringpic .glim{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px}
+.ringkey{list-style:none;margin:0;padding:0;flex:1;min-width:0;display:flex;flex-direction:column;gap:.55rem}
+.ringkey li{display:grid;grid-template-columns:12px 1fr;column-gap:.5rem;align-items:baseline}
+.ringkey i{width:12px;height:12px;background:var(--c);align-self:center}
+.ringkey b{font:400 1.75rem/1 var(--display);font-variant-numeric:tabular-nums}.ringkey b small{font:500 .8125rem var(--body);color:var(--muted)}
+.ringkey span{grid-column:2;font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.hours{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;align-items:end;height:84px;margin-top:1rem;position:relative;border-bottom:2px solid var(--line)}
+.hours button{min-height:0;height:100%;padding:0;border:0;border-radius:0;background:none;display:flex;align-items:flex-end}
+.hours button i{display:block;width:100%;background:var(--gold);min-height:0}.hours button.dim i{background:#7d6634}.hours button[aria-pressed=true] i{outline:2px solid var(--ink)}
+.hours button.now{background:rgba(255,255,255,.05)}
+.hrow{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;margin-top:4px}
+.hrow u{height:8px;border:1px solid var(--line);text-decoration:none}.hrow u.on{background:var(--water);border-color:var(--water)}
+.hrow span{font-size:.6875rem;color:var(--muted);white-space:nowrap}
+.hcap{font-size:.8125rem;color:var(--muted);margin-top:.35rem;font-variant-numeric:tabular-nums}
+.meter{margin-top:1rem}.meter .seg i{height:12px}.meter .lab{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-top:4px}.meter .lab b{color:var(--ink);font-weight:600}
+.glimask{display:flex;flex-direction:column;gap:.5rem;border-top:1px solid var(--line);padding-top:.9rem}
+.lochelp.more{padding:.5rem 0 0}.lochelp.more>summary{color:var(--muted);font-weight:500;font-size:.875rem}
+.tones{list-style:none;margin:.5rem 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}.tones li{display:flex;align-items:center;gap:.5rem;font-size:.8125rem;color:var(--muted);margin:0}.tones button{min-height:40px;padding:.2rem .7rem}
+.xpring{position:relative;flex:none;width:5.5rem;height:5.5rem}
+.attrs.four{grid-template-columns:repeat(4,1fr);gap:.5rem;text-align:center}.attrs.four b{display:block;margin:.1rem 0 .25rem}.attrs.four em{display:block;font:400 .6875rem var(--body);font-style:normal;color:var(--muted);margin-top:.25rem;white-space:nowrap}
+:root{--gold:#E2B04C}
+.costs{display:flex;flex-wrap:wrap;gap:.3rem .8rem;font-size:.8125rem;color:var(--muted);font-variant-numeric:tabular-nums}.costs span{display:inline-flex;align-items:center;gap:.3rem}.costs i,.meta i{width:10px;height:10px;background:var(--c);flex:none}.costs .short{color:var(--ember)}
+.meta{display:flex;flex-wrap:wrap;gap:.3rem .5rem;font-size:.8125rem;color:var(--muted)}.meta span{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--line);padding:.1rem .45rem}.meta .hot{border-color:var(--ember);color:var(--ember)}
+.vwrap{position:relative}.zbtn{position:absolute;right:8px;bottom:10px;width:44px;height:44px;min-height:0;padding:0;background:rgba(13,18,21,.72);border:2px solid var(--line)}.zbtn svg{width:22px;height:22px;fill:var(--ink)}
+.vmap.zin{transition:transform .45s ease-in;pointer-events:none}
+img.scene,.scene.zoom,.sheet .people .face,.hero img{cursor:zoom-in}
+.pulses{display:flex;gap:10px;align-items:center;height:34px;padding-left:4px}.pulses i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#fff8dc 0,#ffd47a 45%,rgba(255,170,70,.25) 100%);box-shadow:0 0 10px 2px rgba(255,190,90,.55);transform:translateY(var(--y,0));opacity:0;animation:pulsein .5s ease-out forwards}.pulses i.wait{animation:pulsein .9s ease-in-out infinite alternate}
+@keyframes pulsein{0%{opacity:0;scale:.3}100%{opacity:1;scale:1}}
+@media (prefers-reduced-motion:reduce){.pulses i{animation:none;opacity:1}}
+.zv{position:fixed;inset:0;z-index:30;background:#05070a;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.zv-in{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}.zv-in img{display:block;width:100%;height:100%;max-width:none;image-rendering:auto;-webkit-user-drag:none;pointer-events:none}
+.zv-in svg{position:absolute;inset:0;width:100%;height:100%}
+.zv-x{position:absolute;right:12px;top:calc(env(safe-area-inset-top, 0px) + 12px);width:48px;height:48px;min-height:0;padding:0;font:400 1.75rem/1 var(--display);background:rgba(13,18,21,.8);border:2px solid var(--line)}
 .fixbox{margin:.5rem 0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:.5rem 0 .75rem}.chips button{min-height:40px;padding:.3rem .7rem;font-size:.9375rem}.fixbox input{width:100%;box-sizing:border-box;margin:.25rem 0 .6rem;min-height:44px;padding:.55rem .7rem;font:400 1rem Barlow,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:4px}.fixbox input::placeholder{color:var(--muted);opacity:.7}
 </style>
 
@@ -217,27 +267,27 @@ html,body{touch-action:pan-y;overscroll-behavior-x:none;overflow-x:hidden}
 
   <!-- CAMP: the village is the home screen -->
   <div class="screen" data-tab="camp" hidden>
-    <div class="vscroll" id="vscroll"><span class="vmap" id="campPic"><img class="scene" src="art/village-1.jpg" alt="Hollow Ash at dusk: a run-down longhouse, a fire with three figures, a ruined arch and an old mine in the hills" onerror="this.hidden=true"></span></div>
+    <div class="vwrap"><div class="vscroll" id="vscroll"><span class="vmap" id="campPic"><img class="scene" src="art/village-1.jpg" alt="Hollow Ash at dusk: a run-down longhouse, a fire with three figures, a ruined arch and an old mine in the hills" onerror="this.hidden=true"></span></div><button class="zbtn" id="campZoom" aria-label="Look closer at the camp"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 2h4v1h2v2h1v4h-1v1h1v1h1v1h1v1h1v1h-2v-1h-1v-1h-1v-1h-1v-1H9v1H5v-1H3V9H2V5h1V3h2zM5 4v1H4v4h1v1h4V9h1V5H9V4z"/></svg></button></div>
     <div class="gut col">
-      <p class="say" id="campLine"></p>
+      <div class="camphead"><p class="say" id="campLine"></p></div>
+      <div id="fireBox"></div>
       <p class="small alarm" id="campWarn" hidden></p>
     <div class="banner" id="newsBanner" hidden style="border-color:var(--moss)"><span id="newsText"></span><button class="quiet" id="newsOk">Good</button></div>
     <section class="panel" id="tallyBox" hidden></section>
       <div id="growBox"></div>
       <div id="taleBox"></div>
       <div id="askBox"></div>
-      <div><p class="eyebrow" style="margin-bottom:.4rem">At the fire</p><div class="fire" id="fire"></div></div>
-      <div class="hud-stores" id="hudStores"></div>
+      <div class="fire" id="fire"></div>
+      <div class="gauges" id="hudStores"></div>
       <div id="missing"></div>
-      <div id="plansRow"><button class="quiet" data-open="plans">Everything the camp means to build</button></div>
-      <p class="small muted">Slide the picture. Tap a building or a place to walk over to it.</p>
+      <div id="plansRow"><button class="quiet" data-open="plans">Build plans</button></div>
     </div>
   </div>
 
   <!-- WALK: the board, and then the walk alone -->
   <div class="gut screen" data-tab="walk" hidden style="padding-top:1rem">
     <div class="banner" id="practiceBanner" hidden>
-      <span><b>Practice mode.</b> No GPS here, so you walk by tapping. This story is kept apart from your real one.</span>
+      <span><b>Practice mode.</b> Walk by tapping.</span>
       <button class="quiet" id="exitPractice">Use real GPS</button>
     </div>
     <section class="panel" id="main" aria-live="polite"></section>
@@ -245,32 +295,26 @@ html,body{touch-action:pan-y;overscroll-behavior-x:none;overflow-x:hidden}
 
   <!-- YOU -->
   <div class="gut screen" data-tab="you" hidden>
-    <section class="panel" id="sheet" style="margin-top:1rem"></section>
-    <section class="panel" id="glimPanel">
-      <div class="thead"><i class="glim big" id="glimOrb"></i><div><h2>Your glim</h2><p class="small" id="glimLine"></p></div></div>
-      <p class="small muted">Everyone here has a glim, a small light that has kept beside them since they were children. Yours came out of a Tallyman's cage and stayed. A glim lives on its person's walking: every step you take keeps it bright, even the ones outside a task. Every 1,000 counts as a camp chore done and adds one to whichever store is lowest.</p>
-      <div id="stepBox" style="display:flex;flex-direction:column;gap:.5rem">
-      <label for="stepInput">Today's steps</label>
-      <div class="row">
-        <input class="grow" style="flex-basis:8rem" type="number" id="stepInput" inputmode="numeric" min="0" max="200000" placeholder="e.g. 6400">
-        <button id="stepBtn">Log steps</button>
-      </div>
-      <p class="small num" id="stepLine"></p>
-      </div>
-      <div id="tallyNow" style="display:flex;flex-direction:column;gap:.4rem;margin-top:.5rem"></div>
-      <div style="display:flex;flex-direction:column;gap:.5rem;margin-top:.75rem;border-top:1px solid var(--line);padding-top:.75rem">
-        <h3>Ask your glim</h3>
-        <p class="small muted">It has no words yet. Ask it something it can answer with yes or no, and listen. Its one sound is a soft pulse of light, the same one it makes when you take a step. Two pulses with the second sliding higher is yes. Two with the second sliding lower is no. Four pulses are the soft answers: the last one higher is maybe, the last one lower means it is not sure. Turn your ring switch on to hear it.</p>
+    <section class="panel" id="glimPanel" style="margin-top:1rem">
+      <div id="todayBox"></div>
+      <div id="tallyNow" style="display:flex;flex-direction:column;gap:.4rem"></div>
+      <div class="glimask">
         <div class="row">
-          <input class="grow" style="flex-basis:8rem" type="text" id="glimAsk" maxlength="200" placeholder="Is Pip all right?">
+          <input class="grow" style="flex-basis:8rem" type="text" id="glimAsk" maxlength="200" placeholder="Ask your glim" aria-label="Ask your glim a yes or no question">
           <button id="glimAskBtn">Ask</button>
         </div>
         <p class="small" id="glimAns" aria-live="polite"></p>
-        <div class="row"><button class="quiet" data-tone="step">Hear a step</button><button class="quiet" data-tone="yes">Hear yes</button><button class="quiet" data-tone="no">Hear no</button><button class="quiet" data-tone="maybe">Hear maybe</button><button class="quiet" data-tone="unsure">Hear unsure</button></div>
-        <p class="small">Hearing nothing? An iPhone keeps a web page silent while its ring switch is set to silent. Turn the ringer on to hear your glim.</p>
       </div>
-      <div id="stepLink" style="display:flex;flex-direction:column;gap:.5rem;margin-top:.75rem;border-top:1px solid var(--line);padding-top:.75rem"></div>
+      <div id="stepLink" style="display:flex;flex-direction:column;gap:.5rem"></div>
+      <details class="lochelp more" id="stepManual"><summary>Type steps in</summary>
+        <div class="row" style="margin-top:.5rem">
+          <input class="grow" style="flex-basis:8rem" type="number" id="stepInput" inputmode="numeric" min="0" max="200000" placeholder="e.g. 6400" aria-label="Today's steps">
+          <button id="stepBtn">Log</button>
+        </div>
+        <p class="small num" id="stepLine" style="margin-top:.4rem"></p>
+      </details>
     </section>
+    <section class="panel" id="sheet"></section>
     <section>
       <p class="eyebrow">Since you arrived</p>
       <div class="stats" id="life" style="margin-top:.5rem"></div>
@@ -294,11 +338,10 @@ html,body{touch-action:pan-y;overscroll-behavior-x:none;overflow-x:hidden}
     </section>
     <section class="panel" data-own="tobiah">
       <div class="thead"><img class="face sm" src="art/p-tobiah.jpg" alt="" onerror="this.hidden=true"><h2>Tobiah's rounds</h2></div>
-      <p class="small muted">Tobiah sat out one winter with his knee and it never came right. His rule for you: do not stay down for a whole hour. Every hour of the day in which you get up and walk a round of the camp counts as a chore done, and the fourth round of a day earns his trust and a bundle of herbs. A round is three minutes on your feet.</p>
       <div class="rounds" id="roundPips" role="img"></div>
       <p class="small num" id="roundLine"></p>
       <div id="walkBox" style="display:flex;flex-direction:column;gap:.4rem"></div>
-      <h3 style="margin-top:1rem">Tobiah calls you</h3>
+      <h3 style="margin-top:1rem">Reminders</h3>
       <div id="pushBox" style="display:flex;flex-direction:column;gap:.5rem"></div>
       <details class="lochelp"><summary>Count real steps from Health instead (Safari only)</summary><div id="roundHelp"></div></details>
     </section>
@@ -306,16 +349,16 @@ html,body{touch-action:pan-y;overscroll-behavior-x:none;overflow-x:hidden}
   <div class="gut screen sheet" data-sheet="plans" hidden><button class="quiet backbtn" data-back>Back</button>
     <section>
       <p class="eyebrow" style="padding-top:1rem">Stores</p>
-      <div class="stock" id="stock" style="margin-top:.5rem"></div>
+      <div class="gauges" id="stock" style="margin-top:.5rem"></div>
       <p class="small muted" id="upkeep" style="margin-top:.6rem"></p>
     </section>
     <section>
-      <p class="eyebrow">What the camp is building</p>
+      <p class="eyebrow">To build</p>
       <ul class="builds" id="builds"></ul>
     </section>
     <section class="panel" id="ideaPanel" hidden>
       <h2>Bring an idea from your world</h2>
-      <p class="small muted">You know things nobody here does. Pitch one to a villager whose trust in you is 3 or more. If they believe it can be made with what the camp has, it becomes something to build. Nothing exists here until it is made here.</p>
+      <p class="small muted">Pitch it to someone who trusts you.</p>
       <label for="ideaWho">Pitch to</label>
       <select id="ideaWho"></select>
       <label for="ideaText">Your idea</label>
@@ -349,7 +392,7 @@ html,body{touch-action:pan-y;overscroll-behavior-x:none;overflow-x:hidden}
     </section>
   </div>
   <div class="gut screen sheet" data-sheet="phone" hidden><button class="quiet backbtn" data-back>Back</button>
-    <div><p class="eyebrow">Your phone</p><p class="say" style="margin-top:.4rem">It died the night you reached Hollow Ash. Nobody here knows what it is. Until something charges it, this is where the things from outside the story are kept.</p></div>
+    <div><p class="eyebrow">Your phone</p><p class="say" style="margin-top:.4rem">It died the night you reached Hollow Ash.</p></div>
     <section class="panel">
       <h2>Who you are</h2>
       <p class="small muted">What the camp calls you once you have earned it, and how they speak of you.</p>
@@ -374,12 +417,12 @@ html,body{touch-action:pan-y;overscroll-behavior-x:none;overflow-x:hidden}
           <option value="claude-haiku-5-5">Cheapest (Claude Haiku 5.5)</option>
         </select>
         <div class="row"><button class="grow" id="keySave">Save key</button><button class="quiet grow" id="keyClear">Remove key</button></div>
-        <p class="small muted">The key is kept only in this browser and is sent only to Anthropic when a villager speaks. Set a monthly spend limit on the account that owns it.</p>
+        <p class="small muted">Kept in this browser only. Set a spend limit on the account.</p>
       </div>
     </section>
     <section class="panel">
-      <h2>Carry your save to another place</h2>
-      <p class="small muted">The game on your Home Screen and the game in Safari keep separate saves. Copy your save here, open the other one, and bring it in there. Your API key is not part of it.</p>
+      <h2>Move your save</h2>
+      <p class="small muted">Home Screen and Safari keep separate saves. Copy here, paste there.</p>
       <div class="row"><button id="saveOut">Copy my save</button></div>
       <label for="saveIn">A save copied from somewhere else</label>
       <textarea id="saveIn" rows="2" placeholder="LWB1:..." style="width:100%"></textarea>
@@ -393,7 +436,7 @@ html,body{touch-action:pan-y;overscroll-behavior-x:none;overflow-x:hidden}
       <button class="quiet" id="replayBtn">Play the opening again in practice mode</button>
     </section>
     <div id="privJournal"></div>
-    <p class="small muted">Your starting point and progress are saved only in this browser on this phone. Destinations come from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors and are not checked by anyone. Use your own judgment about where it is safe and allowed to walk, and skip any place that isn't.</p>
+    <p class="small muted">Your location and progress stay on this phone. Places come from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, unchecked. Walk only where it is safe and allowed.</p>
   </div>
 </div>
 
@@ -494,13 +537,13 @@ const SHAPES = {
   mine:   [[1, 12, '305 118 44 31']]
 };
 const SPOTS = [
-  {k:'house',  name:'The longhouse', at:[41, 42], d:'The one roof in Hollow Ash. Everyone sleeps under it.'},
-  {k:'yard',   name:'The yard',      at:[53, 60], d:'The ground in front of the longhouse, where the fire is and where everyone ends up.'},
-  {k:'mound',  name:'The mound',     at:[24, 43], d:'A low green rise across from the longhouse, dry inside and out of the wind.'},
-  {k:'stream', name:'The stream',    at:[54, 81], d:'Cold, fast and full of fish, with an old stone bridge nobody here built.'},
-  {k:'fields', name:'The west fields', at:[13, 70], d:'Open grass on the far bank, running up to the hill. Good ground with nothing on it.'},
-  {k:'ruins',  name:'The ruins',     at:[77, 48], d:'An arch and some broken walls from whoever was here first. The road runs out through it.'},
-  {k:'mine',   name:'The old mine',  at:[30, 19], d:'A hole in the hillside, older than the ruins. There are tally marks cut into the lintel, and Tobiah says they count down. Nobody in camp will go in, and nobody will tell you why.'}
+  {k:'house',  name:'The longhouse', at:[41, 42], d:'The one roof in Hollow Ash.'},
+  {k:'yard',   name:'The yard',      at:[53, 60], d:'Where the fire is.'},
+  {k:'mound',  name:'The mound',     at:[24, 43], d:'Dry, and out of the wind.'},
+  {k:'stream', name:'The stream',    at:[54, 81], d:'Cold, fast, full of fish.'},
+  {k:'fields', name:'The west fields', at:[13, 70], d:'Good ground with nothing on it.'},
+  {k:'ruins',  name:'The ruins',     at:[77, 48], d:'Whoever was here first built it.'},
+  {k:'mine',   name:'The old mine',  at:[30, 19], d:'Nobody will go in.'}
 ];
 // The inside of the longhouse. Mended in this order, roof first; each one has a villager who suffers until it is done.
 const REPAIRS = [
@@ -660,9 +703,9 @@ const ATTR = [
   {k:'lore', name:'Lore', d:'Old things found', val:() => frags().length, steps:[0,1,3,6,10,15,21,28,36,48], fmt:v => v + ' found'}
 ];
 const PERKS = [
-  {k:'back', name:'Strong back', max:3, d:'Carry 1 more each trip, per rank.'},
-  {k:'wind', name:'Second wind', max:2, d:'Workouts need 10% fewer reps, per rank.'},
-  {k:'rest', name:'Earned rest', max:2, d:'Bank one more rest token, per rank. Each rank also hands you one now.'}
+  {k:'back', name:'Strong back', max:3, d:'+1 carry'},
+  {k:'wind', name:'Second wind', max:2, d:'10% fewer reps'},
+  {k:'rest', name:'Earned rest', max:2, d:'+1 rest day'}
 ];
 const RANKS = [[0,'Stranger'],[6,'Hauler'],[14,'Forager'],[24,'Scout'],[36,'Warden']];
 const MOVES = [{n:'jumping jacks', base:20}, {n:'squats', base:15}, {n:'push-ups', base:8}, {n:'high knees', base:30}];
@@ -769,6 +812,7 @@ const villageStage = () => { let n = 0; while (n < STAGED.length && S.built[STAG
 const nextBuild = () => STAGED[villageStage() - 1];
 const mended = () => REPAIRS.every(r => S.fixed[r.k]);
 const canPay = cost => Object.entries(cost).every(([k, v]) => S.stock[k] >= v);
+const costChips = cost => `<span class="costs">${Object.entries(cost).map(([k, v]) => `<span class="${S.stock[k] >= v ? '' : 'short'}" style="--c:${TINT[k]}" aria-label="${RES[k]}: have ${S.stock[k]} of ${v}"><i></i>${Math.min(S.stock[k], v)}/${v} ${RES[k].split(' ')[0].toLowerCase()}</span>`).join('')}</span>`;
 const costText = cost => Object.entries(cost).map(([k, v]) => v + ' ' + RES[k].toLowerCase()).join(', ');
 const theName = b => b.the || 'the ' + b.name.charAt(0).toLowerCase() + b.name.slice(1);
 // Why a thing cannot be built yet, or '' if it can (stores allowing).
@@ -1211,12 +1255,15 @@ function glimTone(kind){
 }
 const GLIM_DOOT = {step:587.3, up:784, down:440, gap:.42};
 const GLIMSAY = {step:'One soft pulse. A step.', yes:'Two pulses, the second sliding higher. Yes.', no:'Two pulses, the second sliding lower. No.', maybe:'Four pulses, the last sliding higher. Maybe.', unsure:'Four pulses, the last sliding lower. It is not sure.'};
+// The answer is shown the way it sounds: a row of pulses, the last one higher or lower. No words.
+const GLIMDOTS = {step:[0], yes:[0, -1], no:[0, 1], maybe:[0, 0, 0, -1], unsure:[0, 0, 0, 1]};
+const glimShow = a => { const out = $('glimAns'); out.innerHTML = `<span class="pulses" role="img" aria-label="${GLIMSAY[a]}">${GLIMDOTS[a].map((d, i) => `<i style="--y:${d * 9}px;animation-delay:${i * .28}s"></i>`).join('')}</span>`; };
 let glimBusy = false;
 async function askGlim(){
   const q = $('glimAsk').value.trim(), out = $('glimAns'); if (!q || glimBusy) return;
   unlockSound();
-  if (!aiOn()){ glimTone('unsure'); out.textContent = GLIMSAY.unsure + ' (It can only answer once villager voices are on.)'; return; }
-  glimBusy = true; $('glimAskBtn').disabled = true; out.textContent = 'It turns toward you…';
+  if (!aiOn()){ glimTone('unsure'); glimShow('unsure'); return; }
+  glimBusy = true; $('glimAskBtn').disabled = true; out.innerHTML = '<span class="pulses" aria-label="Thinking"><i class="wait"></i></span>';
   let a = 'unsure';
   try {
     const r = String(await askAI(worldBrief() + `
@@ -1224,7 +1271,7 @@ async function askGlim(){
 The Stranger is asking a question of the glim at their shoulder. The glim is a small, loyal, living light. It has no words. It can only answer yes, no, maybe, or that it is not sure. Answer truthfully from the facts above, or from how a small light that loves walking and fears the dark would feel. Reply with exactly one word: yes, no, maybe, or unsure. Say maybe when the facts lean toward yes without settling it. Say unsure when the facts above do not settle it at all and it is not a matter of the glim's own feeling, and for anything that is not a yes or no question.`, [{role:'user', content:q.slice(0, 200)}], false)).toLowerCase();
     a = /\bmaybe\b/.test(r) ? 'maybe' : /\bunsure\b/.test(r) ? 'unsure' : /\byes\b/.test(r) ? 'yes' : /\bno\b/.test(r) ? 'no' : 'unsure';
   } catch (e){ out.textContent = aiErr(e); glimBusy = false; $('glimAskBtn').disabled = false; return; }
-  glimTone(a); out.textContent = GLIMSAY[a]; glimBusy = false; $('glimAskBtn').disabled = false;
+  glimTone(a); glimShow(a); glimBusy = false; $('glimAskBtn').disabled = false;
 }
 function announce(title, body, notes){
   buzz(); chime(notes);
@@ -1676,9 +1723,9 @@ function pushHtml(){
   const hr = h => (h % 12 || 12) + (h < 12 || h === 24 ? ' AM' : ' PM'), opts = (sel, lo, hi) => { let o = ''; for (let h = lo; h <= hi; h++) o += `<option value="${h}"${h === sel ? ' selected' : ''}>${hr(h)}</option>`; return o; };
   const msg = pushState.msg ? `<p class="small num">${esc(pushState.msg)}</p>` : '';
   if (!PUSH_URL) return '<p class="small muted">Tobiah can call you on your phone when you have sat a whole hour. That part is being set up and is not switched on yet.</p>';
-  if (!pushCapable() || !standalone()) return `<p class="small muted">Your phone only lets the game call you once it is on your Home Screen.</p><ol class="small" style="margin:0;padding-left:1.25rem"><li>On the Journal tab, tap Copy my save.</li><li>In Safari, tap Share, then Add to Home Screen.</li><li>Open the game from the new icon, bring your save in on its Journal tab, and come back here.</li></ol>`;
-  if (pushState.on) return `<p class="small">Calls are on, from ${hr(pushHours[0])} to ${hr(pushHours[1])}, at ten to the hour. He stays quiet for an hour after you walk a round.</p><div class="row"><button class="quiet" id="pushTest">Call me now as a test</button><button class="quiet" id="pushOff"${pushState.busy ? ' disabled' : ''}>Turn calls off</button></div>${msg}`;
-  return `<p class="small muted">He will call at ten to the hour between these times, unless you have just walked.</p><div class="row"><label class="small">From <select id="pushFrom">${opts(pushHours[0], 5, 12)}</select></label><label class="small">until <select id="pushTo">${opts(pushHours[1], 13, 23)}</select></label></div><div class="row"><button id="pushOn"${pushState.busy ? ' disabled' : ''}>${pushState.busy ? 'Setting up...' : 'Let Tobiah call me'}</button></div>${msg}`;
+  if (!pushCapable() || !standalone()) return `<p class="small muted">Needs the game on your Home Screen.</p><details class="lochelp more"><summary>How</summary><ol class="small" style="margin:0;padding-left:1.25rem"><li>In You, open Your phone and tap Copy my save.</li><li>In Safari, tap Share, then Add to Home Screen.</li><li>Open the game from the new icon, bring your save in the same way, and come back here.</li></ol></details>`;
+  if (pushState.on) return `<p class="small">On, ${hr(pushHours[0])} to ${hr(pushHours[1])}.</p><div class="row"><button class="quiet" id="pushTest">Test</button><button class="quiet" id="pushOff"${pushState.busy ? ' disabled' : ''}>Turn off</button></div>${msg}`;
+  return `<div class="row"><label class="small">From <select id="pushFrom">${opts(pushHours[0], 5, 12)}</select></label><label class="small">until <select id="pushTo">${opts(pushHours[1], 13, 23)}</select></label></div><div class="row"><button id="pushOn"${pushState.busy ? ' disabled' : ''}>${pushState.busy ? 'Setting up...' : 'Let Tobiah call me'}</button></div>${msg}`;
 }
 
 /* Moving a save between Safari and the Home Screen copy. */
@@ -1760,11 +1807,9 @@ function renderStepLink(){
   const box = $('stepLink'); if (!box) return;
   if (!PUSH_URL){ box.hidden = true; return; }
   const open = box.querySelector('details') ? box.querySelector('details').open : null;
-  if (!stepCode) box.innerHTML = `<h3>Let your glim count for you</h3>
-    <p class="small muted">Connect the Health app on your iPhone and your steps reach your glim every hour without you typing them, even while the game is closed. Only your step count for today is sent, with your time zone so it lands in the right hour. No location, and nothing else from Health.</p>
+  if (!stepCode) box.innerHTML = `<p class="small muted">Send steps from Health every hour. Step counts only, no location.</p>
     <button id="stepsOn"${stepLink.busy ? ' disabled' : ''}>${stepLink.busy ? 'Connecting…' : 'Connect my steps'}</button>${stepLink.msg ? `<p class="small" style="color:var(--warn)">${stepLink.msg}</p>` : ''}`;
-  else box.innerHTML = `<h3>Your phone counts for your glim</h3>
-    <p class="small num">${stepLink.at ? 'Your glim last heard from your phone ' + (new Date(stepLink.at).toLocaleDateString('en-CA') === today() ? 'today' : 'on ' + new Date(stepLink.at).toLocaleDateString([], {month:'short', day:'numeric'})) + ' at ' + new Date(stepLink.at).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}) + '.' : 'Your glim has not heard from your phone yet. Follow the steps below, then run the shortcut once.'}</p>
+  else box.innerHTML = `    <p class="small num">${stepLink.at ? 'Phone synced ' + (new Date(stepLink.at).toLocaleDateString('en-CA') === today() ? 'today' : 'on ' + new Date(stepLink.at).toLocaleDateString([], {month:'short', day:'numeric'})) + ' at ' + new Date(stepLink.at).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}) + '.' : 'No steps from your phone yet. Set up the shortcut below and run it once.'}</p>
     ${stepLink.msg ? `<p class="small" role="status"><b>${stepLink.msg}</b></p>` : ''}
     <details class="lochelp"${(open == null ? !stepLink.at : open) ? ' open' : ''}><summary>How to set up the shortcut</summary>${stepHelp()}</details>
     <div class="row"><button class="quiet" id="stepsCheck"${stepLink.busy ? ' disabled' : ''}>${stepLink.busy ? 'Checking…' : 'Check now'}</button><button class="quiet" id="stepsOff">Disconnect</button></div>`;
@@ -1772,7 +1817,54 @@ function renderStepLink(){
   on('stepsOn', stepsConnect); on('stepsOff', stepsDisconnect); on('stepsCheck', () => stepsPull(true));
   on('stepCopy', async () => { try { await navigator.clipboard.writeText(stepUrl()); $('stepCopy').textContent = 'Copied'; } catch { $('stepUrlBox').select(); } });
 }
-let openTalk = '', talkBusy = false, talkErr = '', openSpot = 'house', tapN = 0, shortcutNews = '';
+/* Look closer: a picture opens full screen, where it can be pinched, dragged and double-tapped. */
+function zoomView(src, alt, o){
+  o = o || {}; const old = $('zv'); if (old) old.remove();
+  const v = document.createElement('div'); v.id = 'zv'; v.className = 'zv'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', alt || 'Picture');
+  v.innerHTML = `<div class="zv-in"><img src="${src}" alt="${esc(alt || '')}" draggable="false">${o.overlay || ''}</div><button class="zv-x" aria-label="Close">×</button>`;
+  document.body.appendChild(v);
+  const box = v.firstChild, img = box.firstChild, pts = new Map();
+  let s = 1, x = 0, y = 0, bw = 0, bh = 0, moved = false, lastTap = 0, d0 = 0, s0 = 1;
+  const put = () => { const W = v.clientWidth, H = v.clientHeight, w = bw * s, h = bh * s;
+    x = w <= W ? (W - w) / 2 : Math.min(0, Math.max(W - w, x)); y = h <= H ? (H - h) / 2 : Math.min(0, Math.max(H - h, y));
+    box.style.transform = `translate(${x}px,${y}px) scale(${s})`; };
+  const zoomAt = (ns, cx, cy) => { ns = Math.max(1, Math.min(6, ns)); x = cx - (cx - x) * ns / s; y = cy - (cy - y) * ns / s; s = ns; put(); };
+  const fit = () => { const W = v.clientWidth, H = v.clientHeight, ar = (img.naturalWidth || 16) / (img.naturalHeight || 9);
+    bh = Math.min(H, Math.max(W / ar, H * .6)); bw = bh * ar; box.style.width = bw + 'px'; box.style.height = bh + 'px'; s = 1; x = (W - bw) / 2; y = (H - bh) / 2;
+    if (o.at){ s = o.scale || 2.3; x = W / 2 - bw * s * o.at[0] / 100; y = H / 2 - bh * s * o.at[1] / 100; }
+    put(); };
+  if (img.complete && img.naturalWidth) fit(); else { img.onload = fit; fit(); }
+  const close = () => { v.remove(); document.removeEventListener('keydown', key); };
+  const key = e => { if (e.key === 'Escape') close(); else if (e.key === '+' || e.key === '=') zoomAt(s * 1.3, v.clientWidth / 2, v.clientHeight / 2); else if (e.key === '-') zoomAt(s / 1.3, v.clientWidth / 2, v.clientHeight / 2); };
+  document.addEventListener('keydown', key);
+  v.querySelector('.zv-x').onclick = close;
+  const gap = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+  v.addEventListener('pointerdown', e => { if (e.target.closest('.zv-x')) return; if (!pts.size) moved = false; pts.set(e.pointerId, {x:e.clientX, y:e.clientY}); if (pts.size === 2){ d0 = gap(); s0 = s; moved = true; } });
+  v.addEventListener('pointermove', e => { const q = pts.get(e.pointerId); if (!q) return; const dx = e.clientX - q.x, dy = e.clientY - q.y; q.x = e.clientX; q.y = e.clientY;
+    if (pts.size === 1){ if (Math.abs(dx) + Math.abs(dy) > 3) moved = true; x += dx; y += dy; put(); }
+    else if (pts.size === 2 && d0){ const [a, b] = [...pts.values()]; zoomAt(s0 * gap() / d0, (a.x + b.x) / 2, (a.y + b.y) / 2); } });
+  const up = e => { if (!pts.delete(e.pointerId) || pts.size || moved) return;
+    if (Date.now() - lastTap < 320){ lastTap = 0; if (s > 1.4){ s = 1; put(); } else zoomAt(2.5, e.clientX, e.clientY); } else lastTap = Date.now(); };
+  v.addEventListener('pointerup', up); v.addEventListener('pointercancel', e => pts.delete(e.pointerId));
+  v.addEventListener('wheel', e => { e.preventDefault(); zoomAt(s * (e.deltaY < 0 ? 1.15 : .87), e.clientX, e.clientY); }, {passive:false});
+  v.querySelectorAll('.spot').forEach(g => g.addEventListener('click', () => { if (moved) return; close(); openSpot = g.dataset.spot; tapN++; openSheet('place'); }));
+  v.querySelector('.zv-x').focus();
+}
+const villageSrc = () => 'art/village-' + villageStage() + '.jpg';
+function zoomCamp(){ const svg = $('campPic').querySelector('svg'); zoomView(villageSrc(), 'Hollow Ash', {overlay:svg ? svg.outerHTML : ''}); }
+// Tapping a place moves in on it before its screen opens, so the picture leads and the words follow.
+function zoomToSpot(k){
+  const sp = SPOTS.find(q => q.k === k), c = $('campPic'), go = () => { c.classList.remove('zin'); c.style.transform = ''; openSpot = k; tapN++; openSheet('place'); };
+  if (!sp || !c || matchMedia('(prefers-reduced-motion: reduce)').matches) return go();
+  c.style.transformOrigin = sp.at[0] + '% ' + sp.at[1] + '%'; c.classList.add('zin'); c.style.transform = 'scale(2.3)'; setTimeout(go, 460);
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('#zv, button, a, .vmap')) return;
+  const im = e.target.closest('img.scene, .sheet .people .face, .hero img');
+  if (im && im.getAttribute('src')) return zoomView(im.getAttribute('src'), im.alt);
+  const z = e.target.closest('.scene.zoom'); if (z){ const sp = SPOTS.find(q => q.k === openSpot); zoomView(villageSrc(), sp ? sp.name : 'Hollow Ash', sp ? {at:sp.at} : null); }
+});
+let selHour = null, openTalk = '', talkBusy = false, talkErr = '', openSpot = 'house', tapN = 0, shortcutNews = '';
 let relayOn = store.get('lwb-relay') === '1';   // the game's own server can speak for players with no key
 const aiOn = () => !!(sampleFn || apiKey || relayOn);
 if (window.claude && window.claude.use) window.claude.use('sample').then(f => { if (f){ sampleFn = f; renderCamp(); } }).catch(() => {});
@@ -2237,27 +2329,23 @@ function updateCompass(){
 }
 // One plain line on what a task asks of the player, shown on the task card, the task detail and the walking screen.
 function howTo(T){
-  const mid = T.battle === 'dare' ? 'do a short workout to beat the dare' : T.battle ? 'do a short workout to hold your ground' : 'the game chimes and tells you when you reach it';
-  const gain = T.rescue ? 'You walk one captive home.' : T.arc ? 'You carry the feverbark home.' : 'You bring back up to ' + carry() + ' ' + RES[T.res].toLowerCase() + ' for the stores.';
-  return 'What to do: walk to the ' + SITE[T.res] + ', ' + mid + ', then walk home.' + (T.battle ? ' ' : ' No workout. ') + gain;
+  return 'Walk to the ' + SITE[T.res] + (T.battle ? ', work out' : '') + ', walk home.';
 }
 function taskRow(id, arc){
   const T = TASKS[id], done = S.board.done[id];
   if (T.rescue){
     const tk = takenList(), held = dayDiff(taken()[tk[0]], today());
     return `<li class="arc"><div class="thead">${pic('p-' + tk[0], 'face sm')}<div class="who"><h3>Bring ${PEOPLE[tk[0]].name} back from the stockade</h3><span class="tag fight">Contested</span></div></div>
-    <p class="small">The Tallymen hold ${names(tk)} in their stockade. Maren cannot spare anyone to go. Walk there, break the guard, and walk ${PEOPLE[tk[0]].name} home.${tk.length > 1 ? ' One trip brings one of them back.' : ''}</p>
-    <p class="small muted num">From Maren. About ${fmtDist(T.km * 1000)} round trip. Held ${held < 1 ? 'since last night' : held + (held === 1 ? ' day' : ' days')}.</p>
-    <p class="small howto">${howTo(T)}</p>
+    <p class="small">The Tallymen hold ${names(tk)}.</p>
+    <p class="meta num"><span>${fmtDist(T.km * 1000)}</span><span>Held ${held < 1 ? 'since last night' : held + (held === 1 ? ' day' : ' days')}</span></p>
     <button data-t="rescue" class="primary">Go and get ${PEOPLE[tk[0]].name}</button></li>`;
   }
   const fv = T.favour ? favourOpen() : null, fl = fv ? dayDiff(today(), fv.due) : 0;
   return `<li class="${arc || fv ? 'arc' : ''}">
     <div class="thead">${pic('p-' + T.g, 'face sm')}<div class="who"><h3>${esc(T.t)}</h3>${done ? '<span class="tag done">Done</span>' : fv ? '<span class="tag">Asked of you</span>' : T.battle ? `<span class="tag fight">${T.battle === 'dare' ? 'Dare' : 'Contested'}</span>` : ''}</div></div>
     <p class="small">${fv ? esc(T.d) : T.d}</p>
-    <p class="small muted num">From ${PEOPLE[T.g].name}. About ${fmtDist(T.km * 1000)} round trip${arc ? '. ' + (feverLeft() === 1 ? 'Last day.' : feverLeft() + ' days left.') : fv ? '. ' + (fl <= 0 ? 'Last day to keep your word.' : fl + (fl === 1 ? ' day' : ' days') + ' left to keep your word.') : '.'}</p>
-    ${done ? '' : `<p class="small howto">${howTo(T)}</p>`}
-    ${done ? '' : `<button data-t="${id}" class="${arc ? 'primary' : ''}">Take this task</button>`}</li>`;
+    <p class="meta num"><span>${fmtDist(T.km * 1000)}</span>${arc ? '' : `<span style="--c:${TINT[T.res] || 'var(--muted)'}"><i></i>+${carry()} ${(RES[T.res] || '').split(' ')[0].toLowerCase()}</span>`}${arc ? `<span class="hot">${feverLeft() === 1 ? 'Last day' : feverLeft() + ' days left'}</span>` : fv ? `<span class="hot">${fl <= 0 ? 'Last day' : fl + (fl === 1 ? ' day' : ' days') + ' left'}</span>` : ''}</p>
+    ${done ? '' : `<button data-t="${id}" class="${arc ? 'primary' : ''}">Go</button>`}</li>`;
 }
 function render(){
   syncFavour(); shownKey = viewKey(); showArrive();
@@ -2310,12 +2398,12 @@ function render(){
     const place = m.name ? esc(m.name) : 'the ' + SITE[T.res];
     el.innerHTML = `${out ? pic('s-' + artFor(T), 'scene strip', 'The ' + SITE[T.res]) : villagePic('scene strip')}<p class="eyebrow">${out ? 'Outbound' : 'Homeward'}</p>
       <h2>${out ? 'Get to ' + place : T.rescue ? (m.won ? 'You have ' + PEOPLE[takenList()[0] || 'pip'].name + '. Walk them home.' : 'Driven off. Get back to camp.') : T.arc ? 'You have the feverbark. Get it home.' : 'Loaded up. Carry it back to Hollow Ash.'}</h2>
-      <p class="small" id="taskLine"><b>${esc(T.t)}</b>, for ${PEOPLE[T.g].name}. ${out ? (T.battle === 'dare' ? 'When you get there the dare starts: a short workout, then home.' : T.battle ? 'When you get there you will have to hold your ground: a short workout, then home.' : 'Nothing to do there but arrive. The game chimes and puts a card on the screen when you reach it, then you carry the load home.') : T.rescue || T.arc ? 'Reach camp to finish.' : 'Reach camp to finish. What you carry goes into the stores.'}</p>
+      <p class="small" id="taskLine"><b>${esc(T.t)}</b>, for ${PEOPLE[T.g].name}.</p>
       ${!out && m.frag != null ? `<div class="frag"><p class="eyebrow">${String(m.frag).startsWith('road') ? 'Found on the way' : 'Found at the ' + SITE[T.res]}</p><p class="say">${esc(findText(m.frag))}</p></div>` : ''}${!out && m.item && item(m.item) ? `<div class="frag item"><p class="eyebrow">You found something useful</p><p class="say"><b>${esc(item(m.item).name)}.</b> ${esc(item(m.item).found)}</p><p class="small">${item(m.item).who === 'you' ? 'Yours to keep. ' : 'For ' + PEOPLE[item(m.item).who].name + '. '}Get it home and it counts.</p></div>` : ''}
       <div class="cmprow"><div class="grow"><div class="big num" id="dBig">…</div><p class="muted" id="dLine"></p></div>
         ${practice ? '' : '<div class="cmp" id="cmp" aria-hidden="true"><i class="cmp-n">N</i><svg id="cmpArrow" viewBox="0 0 60 60" width="64" height="64"><path d="M30 6 L46 46 L30 37 L14 46 Z"/></svg></div>'}</div>
       ${practice ? '' : '<p class="small" id="cmpLine" aria-live="polite"></p><button id="cmpBtn" hidden>Turn on the compass</button>'}
-      ${radarBox((m.route ? 'Blue dots are the walking path. ' : 'The dashed line is the straight direction until the walking path loads. ') + 'The ringed dot is you, and green marks where you have walked. Pinch or use + and − to zoom. The arrow button turns the map so the way you are facing is up.')}
+      ${radarBox('')}
       <div class="stats"><div><b id="sWalk">0</b><span class="small muted">on foot</span></div><div><b id="sTime">0:00</b><span class="small muted">time</span></div><div><b id="sSteps">0</b><span class="small muted">steps (est.)</span></div></div>
       <div class="row">
         ${practice ? '<button class="primary grow" id="simWalk">Walk 100 m</button>' : '<a class="linkbtn grow" id="mapLink" target="_blank" rel="noopener" href="#">Open in Google Maps</a>'}
@@ -2342,8 +2430,8 @@ function render(){
     const o = S.offer, T = TASKS[o.id];
     el.innerHTML = `${pic('s-' + artFor(T), 'scene', 'The ' + SITE[T.res])}<div class="thead">${pic('p-' + T.g, 'face sm')}<div><p class="eyebrow">${PEOPLE[T.g].name} sends you</p><h2>${T.t}</h2></div></div>
       <p><b>${o.name ? esc(o.name) : o.onTrail ? 'A trail' : o.real ? 'An unnamed park' : 'A spot'}</b>, ${fmtDist(o.oneWay)} ${compass(bearing(S.home, o.site))} of camp. ${o.routeM ? 'About ' + fmtDist(o.routeM * 2) + ' there and back on foot.' : fmtDist(o.oneWay * 2) + ' there and back in a straight line, more by road.'}</p>
-      ${radarBox(o.route ? 'Blue dots are the walking path from camp.' : practice ? 'Practice ground.' : 'The dashed line is the straight direction. The walking path appears here when it loads.')}
-      <p class="small muted">${o.known ? 'You have been here before. The ' + placeName(placeKey(T)) + ' stays where you found it. ' : 'New ground. Once you reach it, it stays on your map. '}${o.onTrail ? 'This spot is on a mapped trail.' : o.real ? 'This is a mapped park or playing field.' : practice ? 'Practice mode uses made-up ground.' : 'The map service did not answer, so this is an unchecked point on the map. Find another if it lands somewhere you cannot walk.'}${T.battle ? ' Expect a workout when you get there.' : ''} ${T.rescue ? '' : 'You can carry ' + carry() + ' back.'}</p>
+      ${radarBox('')}
+      ${o.onTrail || o.real || practice ? '' : '<p class="small muted">Unchecked spot. Find another if you cannot walk there.</p>'}
       <p class="small howto">${howTo(T)}</p>
       <div class="row"><button class="primary grow" id="go">Head out</button><button class="grow" id="again">${o.known ? 'Scout a new ' + placeName(placeKey(T)) : 'Find another place'}</button></div>
       ${moveBox()}
@@ -2362,8 +2450,8 @@ function render(){
         <p class="small num">${fmtDist(L.meters)} in ${fmtTime(L.ms)}, about ${L.steps.toLocaleString()} steps.${L.tr > 0 && !T.arc ? ' ' + PEOPLE[T.g].name + ' trusts you a little more.' : ''}${L.notes.length ? ' ' + L.notes.join('. ') + '.' : ''}</p>${L.frag != null ? `<div class="frag"><p class="eyebrow">${String(L.frag).startsWith('road') ? 'Found on the way' : 'Found at the ' + SITE[T.res]}</p><p class="say">${esc(findText(L.frag))}</p></div>` : ''}${L.item && item(L.item) ? `<div class="frag item"><p class="eyebrow">You found something useful</p><p class="say"><b>${esc(item(L.item).name)}.</b> ${esc(item(L.item).found)}</p><p class="small">${item(L.item).who === 'you' ? 'Yours to keep. ' : 'For ' + PEOPLE[item(L.item).who].name + '. '}${esc(item(L.item).does)}</p></div>` : ''}</div>`;
     }
     const arc = S.fever && !S.fever.done && !S.fever.failed, tk = takenList(), CS = campState();
-    h += `<p class="eyebrow">The board, day ${dayDiff(S.first, today()) + 1}</p><h2>${tk.length ? 'The Tallymen have ' + names(tk) : arc ? 'Wren is burning up' : CS.mood === 'Dark' ? 'The fire is out' : CS.mood === 'Marked' ? 'Marks on the longhouse door' : CS.mood === 'Watched' ? 'Something at the edge of the light' : CS.warn ? 'The woodpile is low' : S.hungry ? 'The pot came up empty' : 'What the camp needs from you'}</h2>
-      ${CS.warn || ['Watched', 'Marked', 'Dark'].includes(CS.mood) ? `<p class="small alarm">${CS.line} ${CS.warn || ''} Any walk you finish brings home wood for the fire.</p>` : ''}<ul class="tasks">`;
+    h += `<h2>${tk.length ? 'The Tallymen have ' + names(tk) : arc ? 'Wren is burning up' : CS.mood === 'Dark' ? 'The fire is out' : CS.mood === 'Marked' ? 'Marks on the longhouse door' : CS.mood === 'Watched' ? 'Something at the edge of the light' : CS.warn ? 'The woodpile is low' : S.hungry ? 'The pot came up empty' : 'What the camp needs from you'}</h2>
+      <ul class="tasks">`;
     if (tk.length) h += taskRow('rescue', true);
     if (arc) h += taskRow('fever', true);
     if (favourOpen() && TASKS.favour && !taken()[TASKS.favour.g]) h += taskRow('favour', false);
@@ -2542,42 +2630,43 @@ function drawRadar(){
 const talkIdx = {};
 function renderCamp(){
   const r = rankIdx(), next = RANKS[r + 1];
-  document.querySelector('[data-go="walk"]').hidden = !has('walk'); $('plansRow').hidden = !has('build'); $('stepBox').hidden = !has('steps'); $('stepLink').hidden = !has('steps');
+  document.querySelector('[data-go="walk"]').hidden = !has('walk'); $('plansRow').hidden = !has('build'); ['todayBox', 'stepLink', 'tallyNow', 'stepManual'].forEach(i => $(i).hidden = !has('steps'));
   const n0 = needs(), base = RANKS[r][0], CS = campState();
   $('hudDay').textContent = 'Day ' + (dayDiff(S.first, today()) + 1);
   $('hudRank').textContent = RANKS[r][1];
   $('hudCarry').textContent = 'Carry ' + carry();
   $('hudProg').style.width = (next ? Math.round((standing() - base) / (next[0] - base) * 100) : 100) + '%';
   $('hudBar').setAttribute('aria-label', next ? (next[0] - standing()) + ' trust to ' + next[1] : 'Highest standing');
-  $('hudStores').innerHTML = Object.entries(RES).filter(([k]) => has(k)).map(([k, name]) => `<div style="--c:${TINT[k]}" class="${n0[k] && S.stock[k] < n0[k] * 2 ? 'low' : ''}">${S.stock[k]}<small>${name.split(' ')[0]}</small>${n0[k] > 0 ? `<em>${Math.floor(S.stock[k] / n0[k]) === 1 ? '1 day' : Math.floor(S.stock[k] / n0[k]) + ' days'}</em>` : ''}</div>`).join('');
+  $('hudStores').innerHTML = Object.entries(RES).filter(([k]) => has(k)).map(([k, name]) => { const v = S.stock[k], days = n0[k] > 0 ? Math.floor(v / n0[k]) : null, low = n0[k] && v < n0[k] * 2;
+    return `<div class="${low ? 'low' : ''}" style="--c:${TINT[k]}" role="img" aria-label="${name}: ${v}${days == null ? '' : ', ' + days + (days === 1 ? ' day' : ' days') + ' left'}"><b>${v}</b><span class="col">${'<i></i>'.repeat(Math.min(12, v))}</span><small>${name.split(' ')[0]}</small><em>${days == null ? '' : days + (k === 'wood' ? (days === 1 ? ' night' : ' nights') : days === 1 ? ' day' : ' days')}</em></div>`; }).join('');
   { const sp = SPOTS.find(s => s.k === openSpot) || SPOTS[0], stage = villageStage(), box = $('spotBox');
     const face = who => pic('p-' + who, 'face sm');
     const hurts = (who, hurt) => `<span class="hurt">${taken()[who] ? PEOPLE[who].name + ' is not here to suffer it. ' + (lost()[who] ? 'The Unlit led ' + PEOPLE[who].name + ' away.' : 'The Tallymen have ' + PEOPLE[who].name + '.') : hurt}</span>`;
     const jobs = (has('build') ? spotJobs(sp.k) : []).map(b => {
-      if (S.built[b.k]) return `<li class="ok"><div class="thead">${face(b.who)}<div class="who"><h3>${b.name}</h3><span class="built">Built</span></div></div><p class="small">${b.good}</p><p class="cost">${b.perk}</p></li>`;
+      if (S.built[b.k]) return `<li class="ok"><div class="thead">${face(b.who)}<div class="who"><h3>${b.name}</h3><span class="built">Built</span></div></div><p class="cost">${b.perk}</p></li>`;
       const why = blocked(b), can = canPay(b.cost);
       return `<li><div class="thead">${face(b.who)}<div class="who"><h3>${b.name}</h3></div></div>
-        <p class="small">${b.bad} ${hurts(b.who, b.hurt)}</p><p class="cost">${b.perk} Needs ${costText(b.cost)} from the stores.</p>
-        ${why ? `<p class="small muted">${why}</p>` : `<button data-b="${b.k}" ${can ? 'class="primary"' : 'disabled'}>${can ? 'Build it' : 'Not enough in the stores yet'}</button>`}</li>`;
+        <p class="small">${taken()[b.who] ? hurts(b.who, '') : b.bad}</p>${costChips(b.cost)}
+        ${why ? `<p class="small muted">${why}</p>` : `<button data-b="${b.k}" ${can ? 'class="primary"' : 'disabled'}>${can ? 'Build' : 'Not enough yet'}</button>`}</li>`;
     }).join('');
-    let h = `<p class="eyebrow">You walk over to</p><h2>${sp.name}</h2>`;
+    let h = `<h2>${sp.name}</h2>`;
     if (sp.k === 'house' && !has('build')){
-      h += `${pic('inside-0', 'scene', 'Inside the longhouse: cold, damp and in bad repair, with the survivors huddled in it')}<p class="small">This is where they sleep. Nobody has asked you inside. From the doorway it looks cold and wet, and somewhere at the back of it a baby is crying.</p>`;
+      h += `${pic('inside-0', 'scene', 'Inside the longhouse: cold, damp and in bad repair, with the survivors huddled in it')}<p class="small">Nobody has asked you inside yet.</p>`;
     } else if (sp.k === 'house'){
       const done = REPAIRS.filter(r => S.fixed[r.k]).length, nextR = REPAIRS.find(r => !S.fixed[r.k]);
       h += `${pic('inside-' + done, 'scene', done === REPAIRS.length ? 'Inside the longhouse, mended: a whole roof, closed shutters, a good fire and dry beds' : 'Inside the longhouse: cold, damp and in bad repair, with the survivors huddled in it')}
-      <p class="small">${done === REPAIRS.length ? 'Roof, shutters, hearth and beds are all mended. Nobody in here is cold tonight.' : done ? done + ' of ' + REPAIRS.length + ' mended. The rest still hurts someone every night.' : 'This is where they sleep. Everything in it is broken, and someone suffers for each broken thing until it is mended.'}</p>
+      <span class="seg" style="--c:var(--moss)" role="img" aria-label="${done} of ${REPAIRS.length} mended">${REPAIRS.map((_, i) => `<i class="${i < done ? 'on' : ''}"></i>`).join('')}</span>
       <ul class="mends">${REPAIRS.map(r => {
         const cost = costText(r.cost), can = canPay(r.cost);
-        if (S.fixed[r.k]) return `<li class="ok"><div class="thead">${face(r.who)}<div class="who"><h3>${r.name}</h3><span class="built">Mended</span></div></div><p class="small">${r.good}</p></li>`;
+        if (S.fixed[r.k]) return `<li class="ok"><div class="thead">${face(r.who)}<div class="who"><h3>${r.name}</h3><span class="built">Mended</span></div></div></li>`;
         return `<li><div class="thead">${face(r.who)}<div class="who"><h3>${r.name}</h3></div></div>
-          <p class="small">${r.bad} ${hurts(r.who, r.hurt)}</p><p class="cost">Needs ${cost} from the stores.</p>
-          ${r === nextR ? `<button data-fix="${r.k}" ${can ? 'class="primary"' : 'disabled'}>${can ? 'Mend it' : 'Not enough in the stores yet'}</button>` : `<p class="small muted">Maren wants the ${nextR.k === 'roof' ? 'roof' : nextR.k === 'beds' ? 'beds' : nextR.k} done first.</p>`}</li>`;
+          <p class="small">${taken()[r.who] ? hurts(r.who, '') : r.bad}</p>${costChips(r.cost)}
+          ${r === nextR ? `<button data-fix="${r.k}" ${can ? 'class="primary"' : 'disabled'}>${can ? 'Mend' : 'Not enough yet'}</button>` : `<p class="small muted">Maren wants the ${nextR.k === 'roof' ? 'roof' : nextR.k === 'beds' ? 'beds' : nextR.k} done first.</p>`}</li>`;
       }).join('')}${jobs}</ul>`;
     } else {
       const z = 2.3, at = a => Math.max(0, Math.min(100, (a * z - 50) / (z - 1))).toFixed(1), open = spotJobs(sp.k).filter(b => !S.built[b.k]).length;
       h += `<div class="scene zoom" role="img" aria-label="${sp.name}, up close" style="background-image:url(art/village-${stage}.jpg);background-position:${at(sp.at[0])}% ${at(sp.at[1])}%"></div>
-      <p class="small">${sp.d}${sp.k === 'mine' ? (stage >= 12 ? ' Someone has hung a lantern at the mouth of it.' : '') : open ? '' : ' Nothing here is hurting anyone now.'}</p>${jobs ? `<ul class="mends">${jobs}</ul>` : ''}`;
+      <p class="small">${sp.d}${sp.k === 'mine' ? (stage >= 12 ? ' Someone has hung a lantern at the mouth of it.' : '') : ''}</p>${jobs ? `<ul class="mends">${jobs}</ul>` : ''}`;
     }
     box.innerHTML = h;
     box.querySelectorAll('button[data-b]').forEach(btn => btn.onclick = () => doBuild(BUILDS.find(x => x.k === btn.dataset.b)));
@@ -2592,9 +2681,9 @@ function renderCamp(){
     if (c && c.dataset.st !== key){ c.dataset.st = key;
       const word = {go:'you can fix something here now', bad:'something is wrong here', ok:'all is well', odd:'nobody goes in'};
       c.innerHTML = villagePic('scene') + '<svg viewBox="0 0 1024 576" preserveAspectRatio="none">' + SPOTS.filter(s => s.k !== 'house').concat(SPOTS[0]).map(s => { const st = spotState(s.k);
-        return `<g class="spot${s.k === openSpot && tapN ? ' tapped' : ''}" data-spot="${s.k}" tabindex="0" role="button" aria-pressed="${s.k === openSpot}" aria-label="${s.name}: ${word[st]}">` + SHAPES[s.k].filter(a => stage >= a[0] && stage <= a[1]).map(a => { const n = a[2].split(' ');
+        return `<g class="spot" data-spot="${s.k}" tabindex="0" role="button" aria-pressed="${s.k === openSpot}" aria-label="${s.name}: ${word[st]}">` + SHAPES[s.k].filter(a => stage >= a[0] && stage <= a[1]).map(a => { const n = a[2].split(' ');
           return a[2].includes(',') ? `<polygon points="${a[2]}"/>` : `<ellipse cx="${n[0]}" cy="${n[1]}" rx="${n[2]}" ry="${n[3]}"/>`; }).join('') + '</g>'; }).join('') + '</svg>';
-      c.querySelectorAll('.spot').forEach(g => { const go = () => { openSpot = g.dataset.spot; tapN++; openSheet('place'); };
+      c.querySelectorAll('.spot').forEach(g => { const go = () => zoomToSpot(g.dataset.spot);
         g.onclick = go; g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } }; });
     } }
   { const lv = level(), x = xp(), lo = lvlAt(lv), hi = lvlAt(lv + 1), pts = points();
@@ -2609,10 +2698,10 @@ function renderCamp(){
     const GS = gearSlots(), sel = GS.worn.concat(GS.tools, POCKETS).find(g => g.k === openSlot), given = items().map(item).filter(i => i && i.who !== 'you'), lk = looks();
     const early = !!S.start && S.stats.tasks < 1, fold = early ? '<div hidden>' : '<div style="display:contents">';
     $('sheet').innerHTML = `<div class="hero"><img src="art/${look().pic}.jpg" alt="You. ${look().alt}, in a grey hoodie with a stolen cloak over it" onerror="this.hidden=true"><div class="grow"><p class="eyebrow">${RANKS[r][1]}</p><h2>${S.name ? esc(S.name) + ', level ' + lv : 'Level ' + lv}</h2>
-        <div class="bar" role="img" aria-label="${x - lo} of ${hi - lo} experience to level ${lv + 1}"><i style="width:${Math.round((x - lo) / (hi - lo) * 100)}%"></i></div><p class="small muted num">${x} XP. ${hi - x} more to level ${lv + 1}.</p></div></div>
-      ${fold}<ul class="attrs">${ATTR.map(a => { const L = attrLvl(a), v = a.val(), nx = a.steps[L], pv = a.steps[L - 1]; return `<li><span class="small muted">${a.name}</span><br><b class="num">${L}</b>
-        <div class="bar"><i style="width:${nx == null ? 100 : Math.round((v - pv) / (nx - pv) * 100)}%"></i></div><span class="small muted num">${a.d}: ${a.fmt(v)}${nx == null ? '' : ', next at ' + a.fmt(nx)}</span></li>`; }).join('')}</ul></div>
-      ${fold}<div class="gearhead"><p class="eyebrow">Gear</p><div class="gearhead" style="margin:0;gap:.5rem" role="img" aria-label="Looks: ${lk} of 5"><span class="small muted">Looks</span><span class="looks">${[0,1,2,3,4].map(n => `<i${n < lk ? ' class="f"' : ''}></i>`).join('')}</span></div></div>
+        <div class="bar" role="img" aria-label="${x - lo} of ${hi - lo} experience to level ${lv + 1}"><i style="width:${Math.round((x - lo) / (hi - lo) * 100)}%"></i></div><p class="small muted num">${hi - x} XP to level ${lv + 1}</p></div></div>
+      ${fold}<ul class="attrs four">${ATTR.map(a => { const L = attrLvl(a), v = a.val(), nx = a.steps[L], pv = a.steps[L - 1]; return `<li aria-label="${a.name} ${L}. ${a.d}: ${a.fmt(v)}${nx == null ? '' : ', next at ' + a.fmt(nx)}"><span class="small muted">${a.name}</span><b class="num">${L}</b>
+        <div class="bar"><i style="width:${nx == null ? 100 : Math.round((v - pv) / (nx - pv) * 100)}%"></i></div><em class="num">${a.fmt(v)}</em></li>`; }).join('')}</ul>
+      <div class="gearhead"><p class="eyebrow">Gear</p><div class="gearhead" style="margin:0;gap:.5rem" role="img" aria-label="Looks: ${lk} of 5"><span class="small muted">Looks</span><span class="looks">${[0,1,2,3,4].map(n => `<i${n < lk ? ' class="f"' : ''}></i>`).join('')}</span></div></div>
       <div class="dollwrap"><div class="col">${[0, 2, 3].map(n => slotBtn(GS.worn[n])).join('')}</div>
         <div class="doll"><img src="art/body.png" alt="">${sel && sel.part ? PARTS[sel.part].map(p => `<img src="art/body-lit.png" alt="" style="clip-path:inset(${p.map(v => v + '%').join(' ')})">`).join('') : ''}</div>
         <div class="col">${[1, 4, 5].map(n => slotBtn(GS.worn[n])).join('')}</div></div>
@@ -2621,23 +2710,22 @@ function renderCamp(){
       <p class="eyebrow" style="margin-top:1rem">In your pockets</p><ul class="pockets">${POCKETS.map(g => `<li><button class="${openSlot === g.k ? 'on' : ''}" data-slot="${g.k}" aria-pressed="${openSlot === g.k}">${esc(g.name)}</button></li>`).join('')}</ul>
       ${sel && (!sel.name || POCKETS.includes(sel)) ? `<div class="slotinfo" aria-live="polite"><b>${esc(sel.name || sel.lab + ': empty')}</b><div class="small">${esc(sel.d || sel.empty)}</div></div>` : ''}
       <dl class="status" style="margin-top:.9rem"><dt>Sleeps</dt><dd>${sleep()}</dd><dt>Eats</dt><dd>${rations()}</dd></dl>
-      <p class="eyebrow" style="margin-top:1rem">Given to the camp</p>${given.length ? `<ul class="perks kit">${given.map(i => `<li><div><b>${esc(i.name)}</b> <span class="small muted">${PEOPLE[i.who].name} has it</span><div class="small">${esc(i.does)}</div></div></li>`).join('')}</ul>` : '<p class="small muted">Nothing yet. Some of what you find at the old places is for the camp, and you hand it over when you get home.</p>'}<p class="small muted num">${items().length} of ${ITEMS.length} useful things found. Keep going back to the same places.</p>
-      <p class="eyebrow" style="margin-top:1rem">Upgrades</p><p class="small ${pts > 0 ? '' : 'muted'}">${pts > 0 ? 'You have ' + pts + (pts === 1 ? ' point' : ' points') + ' to spend.' : 'You earn one point each level. XP comes from tasks, distance, workouts, repairs and what you find.'}</p>
-      <ul class="perks">${PERKS.map(k => { const n = perks()[k.k] || 0; return `<li><div><b>${k.name}</b> <span class="small muted num">${n} of ${k.max}</span><div class="small">${k.d}</div></div>${n >= k.max ? '<span class="built">Full</span>' : `<button data-perk="${k.k}" ${pts > 0 ? 'class="primary"' : 'disabled'}>Take</button>`}</li>`; }).join('')}</ul></div>`;
+      <p class="eyebrow" style="margin-top:1rem">Given to the camp</p>${given.length ? `<ul class="perks kit">${given.map(i => `<li><div><b>${esc(i.name)}</b> <span class="small muted">${PEOPLE[i.who].name} has it</span><div class="small">${esc(i.does)}</div></div></li>`).join('')}</ul>` : '<p class="small muted">Nothing yet.</p>'}<p class="small muted num">${items().length} of ${ITEMS.length} found</p>
+      <p class="eyebrow" style="margin-top:1rem">Upgrades</p><p class="small ${pts > 0 ? '' : 'muted'}">${pts > 0 ? pts + (pts === 1 ? ' point' : ' points') + ' to spend.' : 'No points yet.'}</p>
+      <ul class="perks">${PERKS.map(k => { const n = perks()[k.k] || 0; return `<li><div><b>${k.name}</b> <span class="pips" role="img" aria-label="${n} of ${k.max}" style="display:inline-flex;vertical-align:middle;margin-left:.4rem">${Array.from({length:k.max}, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span><div class="small muted">${k.d}</div></div>${n >= k.max ? '<span class="built">Full</span>' : `<button data-perk="${k.k}" ${pts > 0 ? 'class="primary"' : 'disabled'}>Take</button>`}</li>`; }).join('')}</ul></div>`;
     $('sheet').querySelectorAll('button[data-mend]').forEach(btn => btn.onclick = () => mendGear(btn.dataset.mend));
     $('sheet').querySelectorAll('button[data-mod]').forEach(btn => btn.onclick = () => fitMod(btn.dataset.mod));
     $('sheet').querySelectorAll('button[data-slot]').forEach(btn => btn.onclick = () => { openSlot = openSlot === btn.dataset.slot ? null : btn.dataset.slot; render(); });
     $('sheet').querySelectorAll('button[data-perk]').forEach(btn => btn.onclick = () => {
       const k = PERKS.find(q => q.k === btn.dataset.perk), n = perks()[k.k] || 0; if (points() < 1 || n >= k.max) return;
       perks()[k.k] = n + 1; if (k.k === 'rest') neglect().rests++;
-      note('You took ' + k.name + (n ? ' again' : '') + '. ' + k.d.split(',')[0] + '.'); save(); render();
+      note('You took ' + k.name + (n ? ' again' : '') + '. ' + k.d + '.'); save(); render();
     });
     $('loreLine').textContent = frags().length ? frags().length + ' of ' + FIND_TOTAL + ' found. Each place has its own, and you find one each time you reach it.' : 'Nothing yet. Each time you reach a place on a task, you find something left by whoever was here before. Nobody can read any of it.';
     $('lore').innerHTML = frags().map(i => `<li>${esc(findText(i))}</li>`).join(''); }
-  $('place').innerHTML = `<dt>Standing</dt><dd class="num">${RANKS[r][1]}, ${standing()} trust${next ? '. ' + (next[0] - standing()) + ' more to ' + next[1] : ''}</dd><dt>You sleep</dt><dd>${sleep()}</dd><dt>You eat</dt><dd>${rations()}</dd><dt>You carry</dt><dd class="num">${carryName()}, ${carry()} a trip</dd><dt>The camp</dt><dd><b>${CS.mood}.</b> ${CS.line}</dd>`;
+  $('place').innerHTML = `<dt>${RANKS[r][1]}</dt><dd><div class="bar" role="img" aria-label="${next ? (next[0] - standing()) + ' trust to ' + next[1] : 'Highest standing'}"><i style="width:${next ? Math.round((standing() - base) / (next[0] - base) * 100) : 100}%;background:var(--moss)"></i></div><span class="small muted num">${next ? (next[0] - standing()) + ' to ' + next[1] : 'Highest standing'}</span></dd><dt>Camp</dt><dd><b>${CS.mood}</b></dd>`;
   { const N = neglect();
-    $('restBox').innerHTML = (CS.warn ? `<p class="small alarm">${CS.warn}</p>` : '') + `<button id="restBtn" ${N.rests < 1 || resting() ? 'disabled' : ''}>${resting() ? 'Resting with ' + boss() + '\'s leave' : 'Tell ' + boss() + ' you need two rest days (' + N.rests + ' banked)'}</button>
-      <p class="small muted">The fire has to burn all night, and it eats ${needs().wood} firewood doing it. Any walk you finish brings home enough for one night. Let it go dark and the Unlit come closer each night: first to the edge of the camp, then to the door, then they lead away whoever you are closest to. On rest days the camp keeps the fire for you, and you earn another rest for every five tasks.</p>`;
+    $('restBox').innerHTML = (CS.warn ? `<p class="small alarm">${CS.warn}</p>` : '') + `<button id="restBtn" ${N.rests < 1 || resting() ? 'disabled' : ''}>${resting() ? 'Resting with ' + boss() + '\'s leave' : 'Rest two days (' + N.rests + ' banked)'}</button>`;
     $('restBtn').onclick = takeRest; $('restBox').hidden = !has('fire'); }
   $('people').innerHTML = Object.entries(PEOPLE).filter(([k]) => k === openPerson).map(([k, p]) => {
     const t = S.trust[k], tier = t >= 7 ? 2 : t >= 3 ? 1 : 0, line = p.lines[tier][(talkIdx[k] || 0) % 2], open = aiOn() && openTalk === k, md = moodOf(k);
@@ -2645,7 +2733,7 @@ function renderCamp(){
     return `<li><div class="thead">${pic('p-' + k, 'face', p.name)}<div><div class="who"><h3>${p.name}</h3><span class="pips" role="img" aria-label="Trust ${t} of 10">${Array.from({length:10}, (_, i) => `<i class="${i < t ? 'on' : ''}"></i>`).join('')}</span></div>
       <span class="small muted">${p.role}</span></div></div>
       <div class="mood ${md.tone}">${md.word[0].toUpperCase() + md.word.slice(1)}</div>
-      <ul class="why">${md.why.slice(0, 3).map(r => `<li class="${r.n < 0 ? 'neg' : r.n > 0 ? '' : 'nil'}">${esc(r.t)}</li>`).join('')}</ul>
+      <ul class="why">${md.why.slice(0, 2).map(r => `<li class="${r.n < 0 ? 'neg' : r.n > 0 ? '' : 'nil'}">${esc(r.t)}</li>`).join('')}</ul>
       ${open && (S.chat[k] || []).length ? '' : `<span class="say">"${line}"</span>`}
       ${open ? `<div class="chat">${(S.chat[k] || []).slice(-4).map(c => c.role === 'user' ? `<span class="me">You: ${esc(c.content)}</span>` : `<span class="say">${esc(c.content)}</span>`).join('')}${talkBusy ? '<span class="muted small">Thinking…</span>' : ''}${talkErr ? `<span class="small" style="color:var(--warn)">${talkErr}</span>` : ''}</div>
       <div class="row"><input type="text" class="grow" style="flex-basis:9rem" id="talkInput" maxlength="300" placeholder="Say something to ${p.name}" aria-label="Say something to ${p.name}"><button id="talkSend" ${talkBusy ? 'disabled' : ''}>Say it</button></div>` : ''}
@@ -2661,12 +2749,12 @@ function renderCamp(){
     $('talkSend').onclick = send; $('talkInput').onkeydown = e => { if (e.key === 'Enter') send(); };
   }
   const n = needs();
-  $('stock').innerHTML = Object.entries(RES).map(([k, name]) => `<div style="--c:${TINT[k]}" class="${n[k] && S.stock[k] < n[k] * 2 ? 'low' : ''}"><div class="count">${S.stock[k]}</div><span class="small muted">${name}</span></div>`).join('');
-  $('upkeep').textContent = `Each day the camp uses ${n.food} food and ${n.water} water, and each night the fire burns ${n.wood} firewood, whether you show up or not.`;
+  $('stock').innerHTML = $('hudStores').innerHTML;
+  $('upkeep').hidden = true;
   $('builds').innerHTML = [...STAGED, ...BUILDS.filter(b => b.side)].map(b => {
     const why = blocked(b), where = SPOTS.find(s => s.k === b.spot).name;
-    return `<li><div><b>${b.name}</b> <span class="tag">${where}</span><div class="small">${b.perk}</div><div class="cost">${costText(b.cost)}${why && b === nextBuild() ? '. ' + why : ''}</div></div>` +
-      (S.built[b.k] ? '<span class="built">Built</span>' : why ? `<span class="small muted" style="white-space:nowrap">${b === nextBuild() ? 'Not yet' : 'Later'}</span>` : `<button data-b="${b.k}" ${canPay(b.cost) ? '' : 'disabled'}>Help build</button>`) + '</li>';
+    return `<li><div><b>${b.name}</b> <span class="tag">${where}</span><div class="small muted">${b.perk}</div>${S.built[b.k] ? '' : costChips(b.cost)}</div>` +
+      (S.built[b.k] ? '<span class="built">Built</span>' : why ? `<span class="small muted" style="white-space:nowrap">${b === nextBuild() ? 'Not yet' : 'Later'}</span>` : `<button data-b="${b.k}" ${canPay(b.cost) ? '' : 'disabled'}>Build</button>`) + '</li>';
   }).join('') + S.ideas.map((b, i) => {
     const cost = Object.entries(b.cost).map(([k, v]) => v + ' ' + RES[k].toLowerCase()).join(', ');
     const can = Object.entries(b.cost).every(([k, v]) => S.stock[k] >= v);
@@ -2683,12 +2771,17 @@ function renderCamp(){
   const sl = S.stepLog.date === today() ? S.stepLog : {steps:0};
   renderStepLink();
   { const CS2 = campState(), w = $('campWarn'), alarm = CS2.warn || ['Watched', 'Marked', 'Dark'].includes(CS2.mood);
-    w.hidden = !alarm; w.textContent = alarm ? CS2.line + ' ' + (CS2.warn || '') + ' Any walk you finish brings home wood for the fire.' : '';
+    const N2 = neglect(), nights = Math.floor(S.stock.wood / needs().wood), stage = Math.min(3, N2.stage || 0), lit = fireLit();
+    w.hidden = !(stage || !lit); w.textContent = stage ? CS2.line : CS2.warn;
+    $('fireBox').innerHTML = `<div class="firebox${nights < 2 ? ' low' : ''}${lit ? '' : ' out'}" role="img" aria-label="Night fire: wood for ${nights} ${nights === 1 ? 'night' : 'nights'}${stage ? '. The Unlit are at step ' + stage + ' of 3' : ''}">
+      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${lit ? '<path fill="#FF8A4C" d="M7 1h2v2h2v3h2v5h-1v2h-2v1H6v-1H4v-2H3V7h2V4h2z"/><path fill="#FFD47A" d="M7 6h2v3h1v3H9v1H7v-1H6V9h1z"/>' : '<path fill="#4a5661" d="M3 12h10v2H3zM5 10h6v2H5z"/>'}<path fill="#B98A5A" d="M2 14h12v1H2z"/></svg>
+      <div><b>${lit ? 'Fire' : 'Fire out'}<small>${nights} ${nights === 1 ? 'night' : 'nights'} of wood</small></b><span class="seg">${Array.from({length:5}, (_, i) => `<i class="${i < nights ? 'on' : ''}"></i>`).join('')}</span>
+      ${stage ? `<span class="unlit">The Unlit ${[1, 2, 3].map(i => `<i class="${i <= stage ? 'on' : ''}"></i>`).join('')} ${['', 'at the edge', 'at the door', 'in the camp'][stage]}</span>` : ''}</div></div>`;
     { const t = todaysTurn(), tb = $('taleBox');
       tb.innerHTML = t ? `<button class="bare tale" id="taleGo">${pic('p-' + t.who, 'face sm')}<span><span class="eyebrow">Today at Hollow Ash</span><span class="small">${esc(t.scene)}</span>${t.line ? `<span class="say">${PEOPLE[t.who].name}: "${esc(t.line)}"</span>` : ''}${t.favour && favourOpen() ? `<span class="small muted">${PEOPLE[t.who].name} has asked something of you. It is on the board.</span>` : ''}</span></button>` : '';
       if ($('taleGo')) $('taleGo').onclick = () => openPersonSheet(t.who); }
     const waiting = asks(), a = waiting[0];
-    $('askBox').innerHTML = a ? `<button class="bare ask" id="askGo">${pic('p-' + a.who, 'face sm')}<span><h3>${PEOPLE[a.who].name} is asking for you</h3><span class="small muted">${esc(a.t)}. ${esc(a.sub)}</span></span></button>` : `<p class="small muted">Nobody is asking anything of you just now. ${esc(CS2.line)}</p>`;
+    $('askBox').innerHTML = a ? `<button class="bare ask" id="askGo">${pic('p-' + a.who, 'face sm')}<span><h3>${PEOPLE[a.who].name} is asking for you</h3><span class="small muted">${esc(a.t)}. ${esc(a.sub)}</span></span></button>` : '';
     if ($('askGo')) $('askGo').onclick = () => { if (S.start && !S.start.got.walk){ S.start.got.walk = 1; save(); } sheet = ''; showTab('walk'); renderCamp(); window.scrollTo(0, 0); };
     { const G = S.start, gb = $('growBox'), nk = G && G.news[0], N = nk === 'rounds' ? ROUNDS_NEWS : GROW.find(g => g.k === nk);
       const where = {tobiah:'Tobiah sits at the fire now, and what he needs is on the Walk screen. The fire is yours to feed from tonight.', steps:'Today\'s steps are on the You screen now, under your glim. Pip\'s dare is on the Walk screen.', dack:'Dack is at the fire now. His work is on the Walk screen, and some of it is a fight.', isla:'Isla is at the fire now. The camp\'s water is yours to carry too.', oona:'Oona is at the fire now. Reeds are on the Walk screen, and her loom is at the longhouse.', build:'Tap a place in the picture to see what is broken there and what it would take to mend.', rounds:'Tap Tobiah at the fire to see his rounds.'};
@@ -2699,35 +2792,52 @@ function renderCamp(){
         $('homeNow').onclick = () => { G.away = 0; S.home = null; S.offer = null; S.places = {}; sheet = ''; save(); render(); window.scrollTo(0, 0); }; } }
     $('fire').innerHTML = Object.keys(PEOPLE).map(k => { const gone = !!taken()[k], m = gone ? null : moodOf(k);
       if (!met(k)) return `<span class="shade" role="img" aria-label="Someone you have not met yet">${pic('p-' + k, 'face')}<span>&nbsp;</span><em>a shape</em></span>`;
-      return `<button class="bare${gone ? ' gone' : ''}" data-person="${k}" aria-label="${PEOPLE[k].name}, ${gone ? (lost()[k] ? 'led away by the Unlit' : 'taken by the Tallymen') : m.word}">${pic('p-' + k, 'face')}${!gone && a && a.who === k ? '<i></i>' : ''}<span>${PEOPLE[k].name}</span><em class="${gone ? 'bad' : m.tone}">${gone ? (lost()[k] ? 'gone' : 'taken') : m.word}</em></button>`; }).join('');
+      return `<button class="bare${gone ? ' gone' : ''}" data-person="${k}" aria-label="${PEOPLE[k].name}, ${gone ? (lost()[k] ? 'led away by the Unlit' : 'taken by the Tallymen') : m.word + ', trust ' + S.trust[k] + ' of 10'}">${pic('p-' + k, 'face')}${!gone && a && a.who === k ? '<i></i>' : ''}<span class="tr">${Array.from({length:10}, (_, i) => `<u class="${!gone && i < S.trust[k] ? 'on' : ''}"></u>`).join('')}</span><span>${PEOPLE[k].name}</span><em class="${gone ? 'bad' : m.tone}">${gone ? (lost()[k] ? 'gone' : 'taken') : m.word}</em></button>`; }).join('');
     $('fire').querySelectorAll('button').forEach(b => b.onclick = () => openPersonSheet(b.dataset.person));
     const rows = [], nr = REPAIRS.find(r => !S.fixed[r.k]), nb = nextBuild();
     if (nr) rows.push(['house', nr.bad]);
     if (nb && !S.built[nb.k] && !rows.some(r => r[0] === nb.spot)) rows.push([nb.spot, nb.bad]);
     BUILDS.filter(b => b.side && !S.built[b.k] && !rows.some(r => r[0] === b.spot)).forEach(b => rows.push([b.spot, b.bad]));
-    $('missing').innerHTML = rows.length && has('build') ? `<p class="eyebrow">What the camp is missing</p><div class="pack">${rows.map(r => `<button class="bare" data-spot="${r[0]}"><h3>${(SPOTS.find(sp => sp.k === r[0]) || {name:'Camp'}).name}</h3><span>${esc(r[1] || '')}</span></button>`).join('')}</div>` : '';
+    $('missing').innerHTML = rows.length && has('build') ? `<p class="eyebrow">Needs fixing</p><div class="chipsrow">${rows.map(r => `<button class="bare" data-spot="${r[0]}" title="${esc(r[1] || '')}">${(SPOTS.find(sp => sp.k === r[0]) || {name:'Camp'}).name}</button>`).join('')}</div>` : '';
     $('missing').querySelectorAll('button').forEach(b => b.onclick = () => { openSpot = b.dataset.spot; tapN++; openSheet('place'); });
-    $('pack').innerHTML = [['journal', 'Journal', S.journal.length + (S.journal.length === 1 ? ' entry' : ' entries')], ['finds', 'Old empire finds', frags().length ? frags().length + ' found' : 'Nothing yet'], ['map', 'Map of the known world', Object.keys(S.places || {}).length + (Object.keys(S.places || {}).length === 1 ? ' place' : ' places')], ['phone', 'Your phone', 'Dead. Settings are kept here.']]
+    $('pack').innerHTML = [['journal', 'Journal', S.journal.length + (S.journal.length === 1 ? ' entry' : ' entries')], ['finds', 'Old empire finds', frags().length ? frags().length + ' found' : 'Nothing yet'], ['map', 'Map of the known world', Object.keys(S.places || {}).length + (Object.keys(S.places || {}).length === 1 ? ' place' : ' places')], ['phone', 'Your phone', 'Dead']]
       .filter(r => !S.start || r[0] === 'journal' || r[0] === 'phone' || (r[0] === 'finds' ? frags().length : Object.keys(S.places || {}).length))
       .map(r => `<button class="bare" data-open="${r[0]}"><h3>${r[1]}</h3><span>${r[2]}</span></button>`).join('');
     $('pack').querySelectorAll('button').forEach(b => b.onclick = () => openSheet(b.dataset.open)); }
-  { const cm = campMood(), cl = $('campLine'); if (cl) cl.textContent = cm.line;
+  { const cm = campMood(), cl = $('campLine'); if (cl) cl.textContent = 'Hollow Ash is ' + cm.word + '.';
     const box = $('tallyNow'), y = S.dayStart && S.dayStart.date === today() ? tally() : null;
     if (box) box.innerHTML = y ? `<button class="quiet" id="tallyAsk" style="align-self:flex-start">${tallyOpen ? 'That will do' : 'See the day so far'}</button>${tallyOpen ? tallyHtml(y) : ''}` : '';
     if ($('tallyAsk')) $('tallyAsk').onclick = () => { tallyOpen = !tallyOpen; renderCamp(); }; }
-  { const g = glim(); $('glimOrb').style.setProperty('--b', g.b); $('glimLine').textContent = 'It is ' + g.word + '.' + (g.next ? ' ' + (g.next - g.n).toLocaleString() + ' more steps and it burns brighter.' : ' It cannot burn brighter than this.'); }
-  $('stepLine').textContent = sl.steps ? 'Logged today: ' + sl.steps.toLocaleString() + ' steps. Next chore at ' + ((Math.floor(sl.steps / 1000) + 1) * 1000).toLocaleString() + '.' : 'Nothing logged today.';
+  { const g = glim(), r = roundsToday(), rn = roundCount(r), ds = S.dayStart && S.dayStart.date === today() ? S.dayStart : null, walks = ds ? Math.max(0, S.stats.tasks - ds.tasks) : 0;
+    const ring = (rad, frac, c) => { const k = frac > 0 ? Math.max(1, Math.min(20, Math.floor(frac * 20))) : 0;
+      return `<circle cx="75" cy="75" r="${rad}" pathLength="100" stroke="${c}" opacity=".22" stroke-dasharray="4.2 .8"/>${k ? `<circle cx="75" cy="75" r="${rad}" pathLength="100" stroke="${c}" stroke-dasharray="${Array(k).fill('4.2 .8').join(' ')} 0 100"/>` : ''}`; };
+    const hrs = roundHours(), any = hrs.some(h => r.hours[h] > 0), top = Math.max(1000, ...hrs.map(h => r.hours[h] || 0)), nowH = new Date().getHours(), lab = h => (h % 12 || 12) + (h < 12 ? 'a' : 'p');
+    const ti = [0, 1000, 4000, 7000, 10000].filter(t => g.n >= t).length - 1, words = ['guttering', 'low', 'steady', 'bright', 'blazing'];
+    if (selHour != null && !(r.hours[selHour] >= 0)) selHour = null;
+    $('todayBox').innerHTML = `<div class="rings"><div class="ringpic" role="img" aria-label="Today: ${g.n.toLocaleString()} of 10,000 steps, ${rn} of ${ROUND.cap} rounds, ${walks} ${walks === 1 ? 'walk' : 'walks'} finished">
+        <svg viewBox="0 0 150 150">${ring(68, g.n / 10000, 'var(--gold)')}${ring(54, rn / ROUND.cap, 'var(--water)')}${ring(40, walks / 1, 'var(--ember)')}</svg>${glimOrb()}</div>
+      <ul class="ringkey"><li style="--c:var(--gold)"><i></i><b>${g.n.toLocaleString()}<small> / 10,000</small></b><span>Steps</span></li>
+        <li style="--c:var(--water)"><i></i><b>${rn}<small> / ${ROUND.cap}</small></b><span>Rounds</span></li>
+        <li style="--c:var(--ember)"><i></i><b>${walks}<small> / 1</small></b><span>Walk home</span></li></ul></div>
+      ${any ? `<div class="hours">${hrs.map(h => { const v = r.hours[h] || 0; return `<button data-h="${h}" class="${v < ROUND.steps ? 'dim' : ''}${h === nowH ? ' now' : ''}" aria-pressed="${selHour === h}" aria-label="${lab(h)}: ${v.toLocaleString()} steps"><i style="height:${v ? Math.max(4, Math.round(v / top * 100)) : 0}%"></i></button>`; }).join('')}</div>
+      <div class="hrow" aria-hidden="true">${hrs.map(h => `<u class="${(r.hours[h] || 0) >= ROUND.steps ? 'on' : ''}"></u>`).join('')}</div>
+      <div class="hrow" aria-hidden="true"><span style="grid-column:1/7">6a</span><span style="grid-column:7/13">12p</span><span style="grid-column:13/16">6p</span><span>9p</span></div>
+      <p class="hcap">${selHour != null ? lab(selHour) + ' · ' + (r.hours[selHour] || 0).toLocaleString() + ' steps' + ((r.hours[selHour] || 0) >= ROUND.steps ? ' · round walked' : '') : 'Steps by hour. Blue marks a round walked.'}</p>` : ''}
+      <div class="meter" role="img" aria-label="Your glim is ${g.word}"><span class="seg" style="--c:var(--gold)">${words.map((_, i) => `<i class="${i <= ti ? 'on' : ''}"></i>`).join('')}</span>
+        <div class="lab"><b>Glim ${g.word}</b><span class="num">${g.next ? (g.next - g.n).toLocaleString() + ' to ' + words[ti + 1] : 'as bright as it gets'}</span></div></div>`;
+    $('todayBox').querySelectorAll('.hours button').forEach(b => b.onclick = () => { selHour = selHour === +b.dataset.h ? null : +b.dataset.h; renderCamp(); });
+    const man = $('stepManual'); if (man && !man.dataset.set){ man.dataset.set = 1; man.open = !stepCode; } }
+  $('stepLine').textContent = sl.steps ? 'Next chore at ' + ((Math.floor(sl.steps / 1000) + 1) * 1000).toLocaleString() + '.' : '';
   { const r = roundsToday(), n = roundCount(r), nowH = new Date().getHours(), lab = h => (h % 12 || 12) + (h < 12 ? 'a' : 'p'), any = Object.keys(r.hours).length;
     $('roundPips').innerHTML = roundHours().map(h => `<span class="${(r.hours[h] || 0) >= ROUND.steps ? 'on' : h === nowH ? 'now' : ''}"><i></i>${lab(h)}</span>`).join('');
     $('roundPips').setAttribute('aria-label', n + ' rounds walked today');
-    $('roundLine').textContent = !any ? 'No hours handed in today. Open the game from the shortcut below and they fill in on their own.'
-      : n + (n === 1 ? ' round' : ' rounds') + ' today.' + (n < ROUND.bonusAt ? ' ' + (ROUND.bonusAt - n) + ' more for Tobiah\'s trust and herbs.' : n >= ROUND.cap ? ' That is every round he counts in a day.' : ' Tobiah has noticed.') + ((r.hours[nowH] || 0) < ROUND.steps && nowH >= ROUND.from && nowH <= ROUND.to ? ' This hour is still open.' : '');
+    $('roundLine').textContent = n + ' of ' + ROUND.cap + ' today' + (n < ROUND.bonusAt ? ' · herbs at ' + ROUND.bonusAt : '') + '.';
     $('roundHelp').innerHTML = ROUNDHELP;
     const w = S.walk && Date.now() - S.walk.t0 < ROUND.walkMs ? S.walk : null;
-    $('walkBox').innerHTML = w ? `<p class="small">On your feet. Walk until it buzzes: <b class="num" id="walkLeft">${fmtTime(ROUND.walkMs - (Date.now() - w.t0))}</b> to go. You can leave this screen.</p><div class="row"><button class="quiet" id="walkStop">I sat back down</button></div>`
-      : !inRoundHours(nowH) ? '<p class="small muted">Tobiah is asleep. Rounds count from 6 in the morning to 10 at night.</p>'
-      : hourDone(nowH) ? '<p class="small muted">This hour\'s round is walked. The next one opens on the hour.</p>'
-      : '<div class="row"><button id="walkGo">Walk a round now (3 minutes)</button></div>';
+    $('walkBox').innerHTML = w ? `<p class="small">On your feet: <b class="num" id="walkLeft">${fmtTime(ROUND.walkMs - (Date.now() - w.t0))}</b></p><div class="row"><button class="quiet" id="walkStop">I sat back down</button></div>`
+      : !inRoundHours(nowH) ? '<p class="small muted">Tobiah is asleep.</p>'
+      : hourDone(nowH) ? '<p class="small muted">This hour is walked.</p>'
+      : '<div class="row"><button id="walkGo">Walk a round · 3 min</button></div>';
     const g = $('walkGo'); if (g) g.onclick = startWalk; const st = $('walkStop'); if (st) st.onclick = () => { S.walk = null; save(); renderCamp(); };
     $('pushBox').innerHTML = pushHtml();
     const on = $('pushOn'); if (on) on.onclick = pushOn; const off = $('pushOff'); if (off) off.onclick = pushOff; const t = $('pushTest'); if (t) t.onclick = pushTest;
@@ -2742,7 +2852,7 @@ function renderCamp(){
   $('pronSel').value = S.pron || look().pron;
   $('lookSet').innerHTML = PICKS().map(l => `<button class="bare${look().k === l.k ? ' on' : ''}" data-look="${l.k}" aria-pressed="${look().k === l.k}" aria-label="${l.alt}">${pic(l.pic, 'face', '')}</button>`).join('');
   $('lookSet').querySelectorAll('button').forEach(b => b.onclick = () => { S.look = b.dataset.look; save(); renderCamp(); });
-  $('aiStatus').textContent = sampleFn ? 'The villagers speak through your Claude app. This uses your own Claude usage, and Claude asks your permission the first time.' : apiKey ? 'The villagers speak through your API key. Tap Talk on anyone to speak with them.' : relayOn ? 'The villagers can talk back. Tap anyone at the fire on the Camp screen to talk to them. There is a daily limit on how much they will say.' + (relayUse ? ' Today you have had ' + relayUse.today.talk + ' of ' + relayUse.limit.talk + ' replies and ' + relayUse.today.story + ' of ' + relayUse.limit.story + ' story moments.' : '') : 'The villagers keep to their written lines. Add a Claude API key to let them talk back and to pitch them ideas from your world.';
+  $('aiStatus').textContent = sampleFn ? 'Speaking through your Claude app.' : apiKey ? 'Speaking through your API key.' : relayOn ? 'The villagers can talk.' + (relayUse ? ' Today: ' + relayUse.today.talk + '/' + relayUse.limit.talk + ' replies, ' + relayUse.today.story + '/' + relayUse.limit.story + ' story moments.' : '') : 'Add a Claude API key to let the villagers talk.';
   $('keyBox').hidden = !!sampleFn || (relayOn && !apiKey);   // with the shared voice on, only someone who already saved a key sees the key box
   $('keyClear').hidden = !apiKey; $('modelSel').value = model;
   $('unitBtn').textContent = units === 'mi' ? 'Switch to kilometres' : 'Switch to miles';
@@ -2778,6 +2888,8 @@ $('nameSave').onclick = () => { const v = $('nameSet').value.trim().replace(/\s+
 $('pronSel').onchange = () => { S.pron = $('pronSel').value; save(); };
 $('replayBtn').onclick = () => { practice = true; store.set('lwb-mode', 'practice'); stopGPS(); pos = null; sim = null; geoError = ''; wantHome = 0; S = blank(); save(); sheet = ''; boot(); window.scrollTo(0, 0); };
 $('newsOk').onclick = () => { shortcutNews = ''; $('newsBanner').hidden = true; };
+$('campZoom').onclick = zoomCamp;
+$('vscroll').addEventListener('touchstart', e => { if (e.touches.length === 2){ e.preventDefault(); zoomCamp(); } }, {passive:false});
 $('glimAskBtn').onclick = askGlim; $('glimAsk').onkeydown = e => { if (e.key === 'Enter') askGlim(); };
 document.querySelectorAll('[data-tone]').forEach(b => b.onclick = () => { glimTone(b.dataset.tone); $('glimAns').textContent = GLIMSAY[b.dataset.tone]; });
 $('stepBtn').onclick = () => {
