@@ -436,6 +436,7 @@ img.scene,.scene.zoom,.sheet .people .face,.hero img{cursor:zoom-in}
       <button class="quiet" id="replayBtn">Play the opening again in practice mode</button>
     </section>
     <div id="privJournal"></div>
+    <p class="small muted" id="verLine"></p>
     <p class="small muted">Your location and progress stay on this phone. Places come from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, unchecked. Walk only where it is safe and allowed.</p>
   </div>
 </div>
@@ -445,6 +446,7 @@ img.scene,.scene.zoom,.sheet .people .face,.hero img{cursor:zoom-in}
 </div></nav>
 
 <script>
+const ME = document.currentScript;
 (() => {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -843,7 +845,6 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) kick
 window.addEventListener('pageshow', kickVideos);
 ['touchend', 'click'].forEach(ev => document.addEventListener(ev, kickVideos, {passive:true}));
 const campLoop = () => { const n = villageStage();
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return villagePic('scene');
   return `<video class="scene" autoplay loop muted playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="art/village-${n}.jpg" src="art/village-${n}.mp4" aria-label="Hollow Ash at dusk: ${STAGE_ALT[n]}"></video>`; };
 const carryName = () => gear() === 20 ? "Oona's woven pack" : gear() === 10 ? "Oona's sling" : 'Your two hands';
 const sleep = () => S.trust.maren >= 6 && S.built.ring ? 'Your own bunk in the lean-to' : REPAIRS.every(r => S.fixed[r.k]) ? 'Inside the longhouse, on a bench you built' : S.trust.maren >= 3 ? 'The longhouse floor on cold nights' : S.built.ring ? 'Outside, close to the fire ring' : 'Outside, by the fire';
@@ -2943,6 +2944,23 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden){ ste
 if (PUSH_URL) fetch(PUSH_URL + '/').then(r => r.json()).then(j => { const on = !!(j && j.talk); if (on !== relayOn){ relayOn = on; store.set('lwb-relay', on ? '1' : '0'); render(); } storyTurn(); }).catch(() => {});
 { const got = checkWalk(); if (got && got.earned){ shortcutNews = 'Round walked while you were away. Tobiah nodded.'; render(); } }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.walk){ const got = checkWalk(); if (got){ shortcutNews = got.earned ? 'Round walked. Tobiah nodded.' : 'Round walked.'; render(); } } });
+// Which copy of the game is this? A short stamp made from the game's own code, shown on the You tab. A phone can hold on to an old
+// copy for a long time, so when the game opens or comes back to the front it looks at the live copy and moves to it if it differs.
+const verHash = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) >>> 0; return h.toString(36).slice(-5); };
+const verCode = html => { const a = html.lastIndexOf('<scr' + 'ipt>'), b = html.lastIndexOf('</scr' + 'ipt>'); return a < 0 || b < a ? '' : html.slice(a + 8, b); };
+const MY_VER = verHash(ME ? ME.textContent : '');
+let liveVer = '';
+const verGo = () => { try { sessionStorage.setItem('lwb-ver-tried', liveVer); } catch {} location.replace(location.pathname + '?u=' + liveVer); };
+function verShow(){ const e = $('verLine'); if (!e) return; const newer = liveVer && liveVer !== MY_VER;
+  e.innerHTML = 'Version ' + MY_VER + (newer ? '. A newer one is ready. <button class="quiet" id="verGo">Update now</button>' : '');
+  const b = $('verGo'); if (b) b.onclick = verGo; }
+async function verCheck(){ try { if (location.protocol === 'file:') return;
+  const r = await fetch('index.html?t=' + Date.now(), {cache:'no-store'}); if (!r.ok) return;
+  const code = verCode(await r.text()); if (!code) return; liveVer = verHash(code); verShow();
+  let tried = ''; try { tried = sessionStorage.getItem('lwb-ver-tried') || ''; } catch {}
+  if (liveVer !== MY_VER && tried !== liveVer && !S.walk && watchId == null) verGo(); } catch {} }
+verShow(); verCheck();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) verCheck(); });
 window.__lwb = {get S(){ return S; }, newDay, render, addWear, carry, storyTurn, applyTurn, recall};
 })();
 </script>
