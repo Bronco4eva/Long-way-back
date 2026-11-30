@@ -840,7 +840,8 @@ const villagePic = cls => pic('village-' + villageStage(), cls, 'Hollow Ash at d
 // The camp picture, moving: a short silent loop over the still. The still is its poster, so it shows at once and stays if the phone will not play the loop.
 // Phones pause a looping picture when the game goes to the background, and refuse to start one by itself in Low Power Mode.
 // So nudge any paused scene video when the game comes back, and on the first touch anywhere.
-const kickVideos = () => document.querySelectorAll('video.scene').forEach(v => { if (v.paused && v.offsetParent){ v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
+let playErr = '';
+const kickVideos = () => document.querySelectorAll('video.scene').forEach(v => { if (v.paused && v.offsetParent){ v.muted = true; const p = v.play(); if (p && p.catch) p.catch(e => { playErr = e && e.name || 'refused'; }); } });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) kickVideos(); });
 window.addEventListener('pageshow', kickVideos);
 ['touchend', 'click'].forEach(ev => document.addEventListener(ev, kickVideos, {passive:true}));
@@ -2697,7 +2698,7 @@ function renderCamp(){
           return a[2].includes(',') ? `<polygon points="${a[2]}"/>` : `<ellipse cx="${n[0]}" cy="${n[1]}" rx="${n[2]}" ry="${n[3]}"/>`; }).join('') + '</g>'; }).join('') + '</svg>';
       c.querySelectorAll('.spot').forEach(g => { const go = () => zoomToSpot(g.dataset.spot);
         g.onclick = go; g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } }; });
-      { let v = c.querySelector('video'); if (v && oldV && oldV.getAttribute('src') === v.getAttribute('src')){ v.replaceWith(oldV); v = oldV; } if (v){ v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); } }
+      { let v = c.querySelector('video'); if (v && oldV && oldV.getAttribute('src') === v.getAttribute('src')){ v.replaceWith(oldV); v = oldV; } if (v){ v.muted = true; const p = v.play(); if (p && p.catch) p.catch(e => { playErr = e && e.name || 'refused'; }); } }
     } }
   { const lv = level(), x = xp(), lo = lvlAt(lv), hi = lvlAt(lv + 1), pts = points();
     const slotBtn = g => { const ms = g.g ? MODS.filter(q => q.on === g.g) : [], dead = g.g && out(g.g);
@@ -2952,14 +2953,16 @@ const MY_VER = verHash(ME ? ME.textContent : '');
 let liveVer = '';
 const verGo = () => { try { sessionStorage.setItem('lwb-ver-tried', liveVer); } catch {} location.replace(location.pathname + '?u=' + liveVer); };
 function verShow(){ const e = $('verLine'); if (!e) return; const newer = liveVer && liveVer !== MY_VER;
-  e.innerHTML = 'Version ' + MY_VER + (newer ? '. A newer one is ready. <button class="quiet" id="verGo">Update now</button>' : '');
+  const v = document.querySelector('#campPic video');
+  const cam = !v ? 'still picture' : v.error ? 'video error ' + v.error.code : !v.paused && v.readyState > 2 ? 'moving' : 'not moving (' + (playErr || 'ready ' + v.readyState) + ')';
+  e.innerHTML = 'Version ' + MY_VER + '. Camp picture: ' + cam + (newer ? '. A newer one is ready. <button class="quiet" id="verGo">Update now</button>' : '');
   const b = $('verGo'); if (b) b.onclick = verGo; }
 async function verCheck(){ try { if (location.protocol === 'file:') return;
   const r = await fetch('index.html?t=' + Date.now(), {cache:'no-store'}); if (!r.ok) return;
   const code = verCode(await r.text()); if (!code) return; liveVer = verHash(code); verShow();
   let tried = ''; try { tried = sessionStorage.getItem('lwb-ver-tried') || ''; } catch {}
   if (liveVer !== MY_VER && tried !== liveVer && !S.walk && watchId == null) verGo(); } catch {} }
-verShow(); verCheck();
+verShow(); verCheck(); setInterval(() => { if (!document.hidden) verShow(); }, 3000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) verCheck(); });
 window.__lwb = {get S(){ return S; }, newDay, render, addWear, carry, storyTurn, applyTurn, recall};
 })();
