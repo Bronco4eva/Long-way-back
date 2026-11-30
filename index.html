@@ -836,6 +836,12 @@ function doBuild(b){
 }
 const villagePic = cls => pic('village-' + villageStage(), cls, 'Hollow Ash at dusk: ' + STAGE_ALT[villageStage()]);
 // The camp picture, moving: a short silent loop over the still. The still is its poster, so it shows at once and stays if the phone will not play the loop.
+// Phones pause a looping picture when the game goes to the background, and refuse to start one by itself in Low Power Mode.
+// So nudge any paused scene video when the game comes back, and on the first touch anywhere.
+const kickVideos = () => document.querySelectorAll('video.scene').forEach(v => { if (v.paused && v.offsetParent){ v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) kickVideos(); });
+window.addEventListener('pageshow', kickVideos);
+['touchend', 'click'].forEach(ev => document.addEventListener(ev, kickVideos, {passive:true}));
 const campLoop = () => { const n = villageStage();
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return villagePic('scene');
   return `<video class="scene" autoplay loop muted playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="art/village-${n}.jpg" src="art/village-${n}.mp4" aria-label="Hollow Ash at dusk: ${STAGE_ALT[n]}"></video>`; };
