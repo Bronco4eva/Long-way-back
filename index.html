@@ -640,7 +640,7 @@ const POCKETS = [
   {k:'rope', name:'Rope', d:'A coil of camp rope. Maren put it in your hands on the first day.'},
   {k:'skin', name:'Waterskin', d:'Half full when Maren gave it to you. It is yours to keep filled.'},
   {k:'phone', name:'Phone', d:'Almost out of charge and no signal anywhere. It is the only thing here that remembers where you came from.'},
-  {k:'key', name:'Keys and multi-tool', d:'Your house key, on a ring with a small folding multi-tool: pliers, a blade, a file, two screwdrivers. Nobody here has seen its like.'},
+  {k:'key', name:'Keys and multi-tool', d:'Your house key, on a ring with a small folding multi-tool: pliers, a blade, a file, two screwdrivers. It mends one thing a day for free.'},
   {k:'gum', name:'Half a pack of gum', d:'Mint. Nobody in Hollow Ash has seen anything like it.'},
   {k:'receipt', name:'Takeaway receipt', d:'Proof that you once had dinner brought to the couch.'},
   {k:'remote', name:'TV remote', d:'It was in your hand when you fell asleep. It does nothing here.'}
@@ -677,6 +677,9 @@ const wearColor = k => { const f = 1 - (wear()[k] || 0); return f >= .5 ? 'var(-
 // Looks: five marks for clothes kept in good shape. Shown only; it does not change trust yet.
 const looks = () => [!out('hoodie') && (wear().hoodie || 0) < .75, !out('cloak') && (wear().cloak || 0) < .75, items().includes('boots') && (wear().boots || 0) < .75, gear() > 5, MODS.some(m => mods()[m.k])].filter(Boolean).length;
 function mendGear(k){ const g = GEAR[k]; if (!g || !g.who || taken()[g.who] || !(wear()[k] > 0) || !canPay(g.cost)) return; Object.entries(g.cost).forEach(([r, v]) => S.stock[r] -= v); wear()[k] = 0; note(PEOPLE[g.who].name + ' mended your ' + gearName(k).toLowerCase() + '.'); save(); render(); }
+// The multi-tool on the key ring mends one thing a day for nothing. S.toolDay is the day it was last used.
+const toolFree = () => S.toolDay !== today();
+function toolMend(k){ const g = GEAR[k]; if (!g || !g.who || !(wear()[k] > 0) || !toolFree()) return; S.toolDay = today(); wear()[k] = 0; note('You mended your ' + gearName(k).toLowerCase() + ' with the multi-tool.'); save(); render(); }
 function fitMod(k){ const m = MODS.find(q => q.k === k); if (!m || mods()[k] || taken()[m.who] || S.trust[m.who] < m.trust || !canPay(m.cost)) return; Object.entries(m.cost).forEach(([r, v]) => S.stock[r] -= v); mods()[k] = true; note(PEOPLE[m.who].name + ' worked on your ' + gearName(m.on).toLowerCase() + ': ' + m.name.toLowerCase() + '.'); save(); render(); }
 const gearName = k => ({hoodie:'Hoodie', cloak:'Cloak', clogs:'Foam clogs'})[k] || item(k).name;
 const gearSlots = () => { const has = k => items().includes(k), it = k => item(k), from = k => 'Found at the ' + SITE[it(k).at] + '.';
@@ -2705,7 +2708,7 @@ function renderCamp(){
     const gearCard = g => { const G = g.g && GEAR[g.g], ms = g.g ? MODS.filter(q => q.on === g.g) : [], w = g.g ? wear()[g.g] || 0 : 0;
       return `<div class="gcard" aria-live="polite"><div class="row"><h3>${esc(g.g ? gearName(g.g) : g.name)}</h3>${g.fx ? `<span class="small fx num">${esc(g.fx)}</span>` : ''}</div>
         ${G ? `<div class="row"><span class="bigwear"><i style="width:${Math.round((1 - w) * 100)}%;background:${wearColor(g.g)}"></i></span><span class="small num">${leftText(g.g)}</span></div>` : ''}<p class="small muted">${esc(g.d)}</p>
-        ${G && G.who && w > 0 ? `<div class="gmod">${face(G.who)}<div class="g"><b>Mend</b><span class="small muted num">${costText(G.cost)}</span></div><button class="primary" data-mend="${g.g}" ${taken()[G.who] || !canPay(G.cost) ? 'disabled' : ''}>Mend</button></div>` : ''}
+        ${G && G.who && w > 0 ? `<div class="gmod">${face(G.who)}<div class="g"><b>Mend</b><span class="small muted num">${costText(G.cost)}</span></div><button class="primary" data-mend="${g.g}" ${taken()[G.who] || !canPay(G.cost) ? 'disabled' : ''}>Mend</button></div><div class="gmod"><div class="g"><b>Multi-tool</b><span class="small muted">${toolFree() ? 'Free, once a day' : 'Used today'}</span></div><button data-toolmend="${g.g}" ${toolFree() ? '' : 'disabled'}>Mend</button></div>` : ''}
         ${ms.map(q => `<div class="gmod">${face(q.who)}<div class="g"><b>${q.name}</b>${mods()[q.k] ? `<span class="small" style="color:var(--water)">${q.fx}</span>` : `<span class="small muted num">${q.fx} · ${costText(q.cost)}${S.trust[q.who] < q.trust ? ' · ' + PEOPLE[q.who].name + ' trust ' + q.trust : ''}</span>`}</div>${mods()[q.k] ? '<span class="gtag">Fitted</span>' : `<button data-mod="${q.k}" ${taken()[q.who] || S.trust[q.who] < q.trust || !canPay(q.cost) ? 'disabled' : ''}>Ask</button>`}</div>`).join('')}</div>`; };
     const GS = gearSlots(), sel = GS.worn.concat(GS.tools, POCKETS).find(g => g.k === openSlot), given = items().map(item).filter(i => i && i.who !== 'you'), lk = looks();
     const early = !!S.start && S.stats.tasks < 1, fold = early ? '<div hidden>' : '<div style="display:contents">';
@@ -2726,6 +2729,7 @@ function renderCamp(){
       <p class="eyebrow" style="margin-top:1rem">Upgrades</p><p class="small ${pts > 0 ? '' : 'muted'}">${pts > 0 ? pts + (pts === 1 ? ' point' : ' points') + ' to spend.' : 'No points yet.'}</p>
       <ul class="perks">${PERKS.map(k => { const n = perks()[k.k] || 0; return `<li><div><b>${k.name}</b> <span class="pips" role="img" aria-label="${n} of ${k.max}" style="display:inline-flex;vertical-align:middle;margin-left:.4rem">${Array.from({length:k.max}, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span><div class="small muted">${k.d}</div></div>${n >= k.max ? '<span class="built">Full</span>' : `<button data-perk="${k.k}" ${pts > 0 ? 'class="primary"' : 'disabled'}>Take</button>`}</li>`; }).join('')}</ul></div>`;
     $('sheet').querySelectorAll('button[data-mend]').forEach(btn => btn.onclick = () => mendGear(btn.dataset.mend));
+    $('sheet').querySelectorAll('button[data-toolmend]').forEach(btn => btn.onclick = () => toolMend(btn.dataset.toolmend));
     $('sheet').querySelectorAll('button[data-mod]').forEach(btn => btn.onclick = () => fitMod(btn.dataset.mod));
     $('sheet').querySelectorAll('button[data-slot]').forEach(btn => btn.onclick = () => { openSlot = openSlot === btn.dataset.slot ? null : btn.dataset.slot; render(); });
     $('sheet').querySelectorAll('button[data-perk]').forEach(btn => btn.onclick = () => {
